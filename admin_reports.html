@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Reports - Smart Food Donor</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #1f2937;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 22px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #374151;
+            color: white;
+        }
+
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+        }
+
+        /* =========================
+           REPORT CARDS
+        ========================= */
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .report-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .report-card h3 {
+            font-size: 15px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .report-card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        /* =========================
+           REPORT SECTION
+        ========================= */
+
+        .report-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .report-section h2 {
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .report-section p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .report-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                padding: 20px;
+            }
+
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <div class="sidebar">
+
+        <h2>Admin Panel</h2>
+
+        <a href="{{ url_for('admin') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_donors') }}">
+            Manage Donors
+        </a>
+
+        <a href="{{ url_for('admin_ngos') }}">
+            Manage NGOs
+        </a>
+
+        <a href="{{ url_for('admin_food_donations') }}">
+            Food Donations
+        </a>
+
+        <a href="{{ url_for('admin_food_requests') }}">
+            Food Requests
+        </a>
+
+        <a href="{{ url_for('admin_priority_allocation') }}">
+            Priority Based Allocation
+        </a>
+
+        <a href="{{ url_for('admin_reports') }}" class="active">
+            Reports
+        </a>
+
+        <a href="#">
+            System Settings
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <div class="main">
+
+        <div class="header">
+
+            <h1>Reports</h1>
+
+            <p>
+                View overall food donation, NGO request and allocation reports.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             REPORT CARDS
+        ========================= -->
+
+        <div class="report-grid">
+
+            <div class="report-card">
+
+                <h3>Total Donors</h3>
+
+                <div class="number">
+                    {{ total_donors }}
+                </div>
+
+            </div>
+
+
+            <div class="report-card">
+
+                <h3>Total NGOs</h3>
+
+                <div class="number">
+                    {{ total_ngos }}
+                </div>
+
+            </div>
+
+
+            <div class="report-card">
+
+                <h3>Total Food Donations</h3>
+
+                <div class="number">
+                    {{ total_donations }}
+                </div>
+
+            </div>
+
+
+            <div class="report-card">
+
+                <h3>Total Food Requests</h3>
+
+                <div class="number">
+                    {{ total_requests }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             REPORT INFORMATION
+        ========================= -->
+
+        <div class="report-section">
+
+    <h2>Food Donation Status Report</h2>
+
+    {% if donation_status %}
+
+        <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+
+            <tr style="background:#f3f4f6;">
+                <th style="padding:12px; text-align:left;">Status</th>
+                <th style="padding:12px; text-align:left;">Total</th>
+            </tr>
+
+            {% for item in donation_status %}
+
+            <tr>
+                <td style="padding:12px; border-bottom:1px solid #eee;">
+                    {{ item.status }}
+                </td>
+
+                <td style="padding:12px; border-bottom:1px solid #eee;">
+                    {{ item.total }}
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <p style="margin-top:15px;">
+            No food donation data available.
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+<div class="report-section" style="margin-top:25px;">
+
+    <h2>Food Request Status Report</h2>
+
+    {% if request_status %}
+
+        <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+
+            <tr style="background:#f3f4f6;">
+                <th style="padding:12px; text-align:left;">Status</th>
+                <th style="padding:12px; text-align:left;">Total</th>
+            </tr>
+
+            {% for item in request_status %}
+
+            <tr>
+                <td style="padding:12px; border-bottom:1px solid #eee;">
+                    {{ item.status }}
+                </td>
+
+                <td style="padding:12px; border-bottom:1px solid #eee;">
+                    {{ item.total }}
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <p style="margin-top:15px;">
+            No food request data available.
+        </p>
+
+    {% endif %}
+
+</div>
+    </div>
+
+</body>
+
+</html>

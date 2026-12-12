@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Priority Based Food Allocation</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        .header {
+            background: #1f2937;
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .header p {
+            margin: 7px 0 0;
+            color: #d1d5db;
+        }
+
+        .container {
+            width: 95%;
+            margin: 30px auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #374151;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            background: #111827;
+        }
+
+        .message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .empty-box {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .empty-box h2 {
+            margin-top: 0;
+            color: #374151;
+        }
+
+        .table-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        th {
+            background: #374151;
+            color: white;
+            padding: 12px 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .priority {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .high {
+            color: #dc2626;
+        }
+
+        .medium {
+            color: #d97706;
+        }
+
+        .low {
+            color: #16a34a;
+        }
+
+        .status {
+            padding: 5px 9px;
+            border-radius: 5px;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: bold;
+        }
+
+        .allocate-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .allocate-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .rank {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="header">
+
+        <h1>Priority Based Food Allocation</h1>
+
+        <p>
+            Allocate available food based on NGO priority.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN CONTAINER
+    ====================================================== -->
+
+    <div class="container">
+
+
+        <!-- BACK TO ADMIN -->
+
+        <a href="{{ url_for('admin') }}" class="back-btn">
+            ← Back to Admin Dashboard
+        </a>
+
+
+        <!-- =================================================
+             FLASH MESSAGES
+        ================================================== -->
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- =================================================
+             CHECK REQUESTS
+        ================================================== -->
+
+        {% if requests %}
+
+
+            <div class="table-box">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Rank</th>
+
+                            <th>NGO Name</th>
+
+                            <th>People in Need</th>
+
+                            <th>Urgency</th>
+
+                            <th>Food Name</th>
+
+                            <th>Donor</th>
+
+                            <th>Available Quantity</th>
+
+                            <th>Requested Quantity</th>
+
+                            <th>Priority Score</th>
+
+                            <th>Status</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for req in requests %}
+
+                        <tr>
+
+
+                            <!-- RANK -->
+
+                            <td>
+
+                                <span class="rank">
+                                    {{ loop.index }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- NGO NAME -->
+
+                            <td>
+
+                                {{ req.ngo_name }}
+
+                            </td>
+
+
+                            <!-- PEOPLE IN NEED -->
+
+                            <td>
+
+                                {{ req.people_in_need }}
+
+                            </td>
+
+
+                            <!-- URGENCY -->
+
+                            <td>
+
+                                {{ req.urgency }}
+
+                            </td>
+
+
+                            <!-- FOOD NAME -->
+
+                            <td>
+
+                                {{ req.food_name }}
+
+                            </td>
+
+
+                            <!-- DONOR -->
+
+                            <td>
+
+                                {{ req.donor_name }}
+
+                            </td>
+
+
+                            <!-- AVAILABLE QUANTITY -->
+
+                            <td>
+
+                                {{ req.available_quantity }}
+
+                            </td>
+
+
+                            <!-- REQUESTED QUANTITY -->
+
+                            <td>
+
+                                {{ req.requested_quantity }}
+
+                            </td>
+
+
+                            <!-- PRIORITY SCORE -->
+
+                            <td>
+
+                                {% if req.priority_score >= 80 %}
+
+                                    <span class="priority high">
+                                        {{ req.priority_score }}
+                                    </span>
+
+                                {% elif req.priority_score >= 50 %}
+
+                                    <span class="priority medium">
+                                        {{ req.priority_score }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="priority low">
+                                        {{ req.priority_score }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                <span class="status">
+                                    {{ req.request_status }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- ALLOCATE BUTTON -->
+
+                            <td>
+
+                                {% if req.request_status|lower in ["pending", "accepted"] %}
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for(
+                                            'admin_allocate_food',
+                                            request_id=req.request_id
+                                        ) }}"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="allocate-btn"
+                                            onclick="return confirm(
+                                                'Are you sure you want to allocate this food?'
+                                            );"
+                                        >
+                                            Allocate Food
+                                        </button>
+
+                                    </form>
+
+                                {% else %}
+
+                                    <span>
+                                        Processed
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- =================================================
+                 NO REQUESTS
+            ================================================== -->
+
+            <div class="empty-box">
+
+                <h2>
+                    No Pending Food Requests Available
+                </h2>
+
+                <p>
+                    There are currently no pending food requests
+                    available for priority allocation.
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</body>
+
+</html>

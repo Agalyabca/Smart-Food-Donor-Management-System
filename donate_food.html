@@ -1,0 +1,366 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donate Food - Smart Food Donor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f5e9, #ffffff);
+        }
+
+        .navbar {
+            height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 7%;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.10);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2e7d32;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            background: #2e7d32;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #1b5e20;
+        }
+
+        .note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f8e9;
+            border-radius: 10px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        @media(max-width:600px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        🍲 Smart Food Donor
+    </div>
+
+    <a href="{{ url_for('donor_dashboard') }}" class="back">
+        ← Dashboard
+    </a>
+
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="heading">
+
+            <div class="icon">🍱</div>
+
+            <h1>Donate Food</h1>
+
+            <p>
+                Share surplus food with people in need
+            </p>
+
+        </div>
+
+        <form action="{{ url_for('donate_food') }}" method="POST">
+
+            <!-- FOOD NAME -->
+
+            <div class="form-group">
+
+                <label>Food Name</label>
+
+                <input
+                    type="text"
+                    name="food_name"
+                    placeholder="Example: Vegetable Rice"
+                    required>
+
+            </div>
+
+
+            <!-- FOOD TYPE -->
+
+            <div class="form-group">
+
+                <label>Food Type</label>
+
+                <select name="food_type">
+
+                    <option value="">Select Food Type</option>
+
+                    <option value="Cooked Food">
+                        Cooked Food
+                    </option>
+
+                    <option value="Packed Food">
+                        Packed Food
+                    </option>
+
+                    <option value="Fruits">
+                        Fruits
+                    </option>
+
+                    <option value="Vegetables">
+                        Vegetables
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- QUANTITY + UNIT -->
+
+            <div class="row">
+
+                <div class="form-group">
+
+                    <label>Quantity</label>
+
+                    <input
+                        type="number"
+                        name="quantity"
+                        min="1"
+                        placeholder="Example: 20"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Quantity Unit</label>
+
+                    <select name="quantity_unit">
+
+                        <option value="Packets">
+                            Packets
+                        </option>
+
+                        <option value="Kg">
+                            Kg
+                        </option>
+
+                        <option value="Litres">
+                            Litres
+                        </option>
+
+                        <option value="Boxes">
+                            Boxes
+                        </option>
+
+                        <option value="Meals">
+                            Meals
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- PREPARED TIME -->
+
+            <div class="form-group">
+
+                <label>Food Prepared Date & Time</label>
+
+                <input
+                    type="datetime-local"
+                    name="prepared_time">
+
+            </div>
+
+
+            <!-- EXPIRY TIME -->
+
+            <div class="form-group">
+
+                <label>Food Available / Expiry Date & Time</label>
+
+                <input
+                    type="datetime-local"
+                    name="expiry_time">
+
+            </div>
+
+
+            <!-- LOCATION -->
+
+            <div class="form-group">
+
+                <label>Pickup Location</label>
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Enter food pickup location"
+                    required>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label>Additional Details</label>
+
+                <textarea
+                    name="description"
+                    placeholder="Enter any additional information about the food..."></textarea>
+
+            </div>
+
+
+            <button type="submit" class="submit-btn">
+
+                🍱 Submit Food Donation
+
+            </button>
+
+        </form>
+
+
+        <div class="note">
+
+            💡 <b>Tip:</b>
+            Please provide accurate food quantity,
+            pickup location and expiry time so that
+            the NGO can collect the food safely.
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```

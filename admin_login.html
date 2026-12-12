@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login - Smart Food Donor</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(
+                135deg,
+                #172554,
+                #2563eb
+            );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 18px;
+            padding: 40px 35px;
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.20);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 25px;
+            font-weight: bold;
+            color: #172554;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .admin-badge {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+
+            border-radius: 50%;
+
+            background: #dbeafe;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #1d4ed8;
+
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+
+        .description {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #334155;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+
+            border: 1px solid #dbe3ef;
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+        }
+
+        .login-btn {
+            width: 100%;
+            border: none;
+
+            padding: 13px;
+
+            border-radius: 8px;
+
+            background: #2563eb;
+            color: white;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+        }
+
+        .login-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .info {
+            margin-top: 20px;
+            padding: 12px;
+
+            background: #eff6ff;
+
+            border-radius: 8px;
+
+            color: #1e40af;
+
+            font-size: 12px;
+            line-height: 1.5;
+
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-size: 13px;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 500px) {
+
+            .login-card {
+                padding: 30px 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-container">
+
+
+    <div class="login-card">
+
+
+        <div class="logo">
+
+            Smart <span>Food</span> Donor
+
+        </div>
+
+
+        <div class="subtitle">
+
+            Management System
+
+        </div>
+
+
+        <div class="admin-badge">
+
+            A
+
+        </div>
+
+
+        <h1>
+            Admin Login
+        </h1>
+
+
+        <p class="description">
+
+            Login to access the administration panel.
+
+        </p>
+
+
+        <!--
+            IMPORTANT:
+            This is only a standalone UI page.
+
+            Your current working Admin login flow
+            is still through /login.
+        -->
+
+
+        <form method="POST"
+              action="{{ url_for('login') }}">
+
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter admin email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter admin password"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="login-btn">
+
+                Login to Admin Panel
+
+            </button>
+
+
+        </form>
+
+
+        <div class="info">
+
+            Admin accounts do not require OTP verification.
+
+        </div>
+
+
+        <a
+            href="{{ url_for('login') }}"
+            class="back">
+
+            ← Back to Main Login
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

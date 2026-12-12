@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - Smart Food Donor</title>
+
+
+    <style>
+
+        /* =====================================================
+                           GLOBAL
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+
+        /* =====================================================
+                           SIDEBAR
+        ===================================================== */
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 250px;
+            height: 100vh;
+
+            background: #172554;
+
+            padding: 25px 18px;
+
+            color: white;
+
+            overflow-y: auto;
+        }
+
+
+        .logo {
+
+            text-align: center;
+
+            font-size: 21px;
+
+            font-weight: bold;
+
+            margin-bottom: 35px;
+        }
+
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+
+        .menu-title {
+
+            color: #94a3b8;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            margin: 20px 10px 10px;
+
+            text-transform: uppercase;
+        }
+
+
+        .menu a {
+
+            display: block;
+
+            text-decoration: none;
+
+            color: #e2e8f0;
+
+            padding: 13px 15px;
+
+            margin-bottom: 6px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+
+        .menu a:hover {
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+
+        .menu a.active {
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+
+        /* =====================================================
+                           LOGOUT
+        ===================================================== */
+
+        .logout {
+
+            margin-top: 25px;
+        }
+
+
+        .logout a {
+
+            background: #dc2626 !important;
+
+            color: white !important;
+        }
+
+
+        .logout a:hover {
+
+            background: #b91c1c !important;
+        }
+
+
+        /* =====================================================
+                           MAIN
+        ===================================================== */
+
+        .main {
+
+            margin-left: 250px;
+
+            padding: 30px;
+        }
+
+
+        /* =====================================================
+                           TOP BAR
+        ===================================================== */
+
+        .topbar {
+
+            background: white;
+
+            padding: 20px 25px;
+
+            border-radius: 14px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 4px 15px rgba(0,0,0,0.06);
+        }
+
+
+        .topbar h1 {
+
+            color: #172554;
+
+            font-size: 25px;
+        }
+
+
+        .topbar p {
+
+            color: #64748b;
+
+            font-size: 14px;
+
+            margin-top: 5px;
+        }
+
+
+        .admin-info {
+
+            text-align: right;
+        }
+
+
+        .admin-label {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            margin-bottom: 3px;
+        }
+
+
+        .admin-name {
+
+            color: #2563eb;
+
+            font-weight: bold;
+
+            font-size: 15px;
+        }
+
+
+        /* =====================================================
+                           WELCOME
+        ===================================================== */
+
+        .welcome {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172554,
+                    #2563eb
+                );
+
+            color: white;
+
+            padding: 25px;
+
+            border-radius: 14px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 5px 18px rgba(37,99,235,0.20);
+        }
+
+
+        .welcome h2 {
+
+            font-size: 24px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .welcome p {
+
+            color: #dbeafe;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+                           SECTION TITLE
+        ===================================================== */
+
+        .section-title {
+
+            color: #172554;
+
+            font-size: 20px;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =====================================================
+                           STATISTICS
+        ===================================================== */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .stat-card {
+
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 13px;
+
+            box-shadow:
+                0 4px 14px rgba(0,0,0,0.05);
+
+            border-left:
+                4px solid #2563eb;
+
+            transition: 0.3s;
+        }
+
+
+        .stat-card:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 8px 20px rgba(0,0,0,0.08);
+        }
+
+
+        .stat-title {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .stat-number {
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: #172554;
+        }
+
+
+        .stat-description {
+
+            margin-top: 7px;
+
+            color: #94a3b8;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+                           QUICK MANAGEMENT
+        ===================================================== */
+
+        .quick-actions {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .action-card {
+
+            background: white;
+
+            padding: 18px;
+
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            color: #172554;
+
+            box-shadow:
+                0 4px 14px rgba(0,0,0,0.05);
+
+            border:
+                1px solid #edf2f7;
+
+            transition: 0.3s;
+        }
+
+
+        .action-card:hover {
+
+            transform:
+                translateY(-3px);
+
+            border-color: #2563eb;
+
+            box-shadow:
+                0 8px 20px rgba(0,0,0,0.08);
+        }
+
+
+        .action-card h3 {
+
+            font-size: 15px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .action-card p {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+                           TABLE CARD
+        ===================================================== */
+
+        .table-card {
+
+            background: white;
+
+            border-radius: 13px;
+
+            padding: 20px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 4px 14px rgba(0,0,0,0.05);
+        }
+
+
+        .table-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 15px;
+        }
+
+
+        .table-header h2 {
+
+            color: #172554;
+
+            font-size: 18px;
+        }
+
+
+        .table-wrapper {
+
+            overflow-x: auto;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 750px;
+        }
+
+
+        thead {
+
+            background: #172554;
+
+            color: white;
+        }
+
+
+        th {
+
+            padding: 13px;
+
+            text-align: left;
+
+            font-size: 12px;
+        }
+
+
+        td {
+
+            padding: 13px;
+
+            border-bottom:
+                1px solid #edf2f7;
+
+            font-size: 13px;
+        }
+
+
+        tbody tr:hover {
+
+            background: #f8fafc;
+        }
+
+
+        /* =====================================================
+                           STATUS BADGES
+        ===================================================== */
+
+        .badge {
+
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+        }
+
+
+        .pending {
+
+            background: #fef3c7;
+
+            color: #92400e;
+        }
+
+
+        .accepted {
+
+            background: #dcfce7;
+
+            color: #166534;
+        }
+
+
+        .rejected {
+
+            background: #fee2e2;
+
+            color: #991b1b;
+        }
+
+
+        .available {
+
+            background: #dbeafe;
+
+            color: #1d4ed8;
+        }
+
+
+        .requested {
+
+            background: #ede9fe;
+
+            color: #6d28d9;
+        }
+
+
+        .other-status {
+
+            background: #e2e8f0;
+
+            color: #475569;
+        }
+
+
+        /* =====================================================
+                           BUTTONS
+        ===================================================== */
+
+        .action-buttons {
+
+            display: flex;
+
+            gap: 6px;
+
+            align-items: center;
+        }
+
+
+        .btn {
+
+            border: none;
+
+            padding: 7px 11px;
+
+            border-radius: 6px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .approve {
+
+            background: #16a34a;
+
+            color: white;
+        }
+
+
+        .approve:hover {
+
+            background: #15803d;
+        }
+
+
+        .reject {
+
+            background: #dc2626;
+
+            color: white;
+        }
+
+
+        .reject:hover {
+
+            background: #b91c1c;
+        }
+
+
+        /* =====================================================
+                           EMPTY
+        ===================================================== */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 40px 20px;
+
+            color: #64748b;
+        }
+
+
+        /* =====================================================
+                           FOOTER
+        ===================================================== */
+
+        .footer {
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            padding: 15px 10px 5px;
+        }
+
+
+        /* =====================================================
+                           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1150px) {
+
+            .stats {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .quick-actions {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+
+                position: relative;
+
+                width: 100%;
+
+                height: auto;
+            }
+
+
+            .main {
+
+                margin-left: 0;
+
+                padding: 15px;
+            }
+
+
+            .topbar {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 12px;
+            }
+
+
+            .admin-info {
+
+                text-align: left;
+            }
+
+
+            .stats {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .quick-actions {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+                           SIDEBAR
+====================================================== -->
+
+<div class="sidebar">
+
+
+    <div class="logo">
+
+        Smart <span>Food</span> Donor
+
+    </div>
+
+
+    <div class="menu-title">
+
+        Admin Panel
+
+    </div>
+
+
+    <div class="menu">
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="{{ url_for('admin') }}"
+            class="active">
+
+            Dashboard
+
+        </a>
+
+
+        <!-- MANAGE DONORS -->
+
+        <a
+            href="{{ url_for('admin_donors') }}">
+
+            Manage Donors
+
+        </a>
+        
+
+
+        <a href="{{ url_for('admin_ngos') }}">Manage NGOs</a>
+
+        <!-- FOOD DONATIONS -->
+
+        <a href="{{ url_for('admin_food_donations') }}" class="action-card">
+    <h3>Food Donations</h3>
+</a>
+
+
+        <!-- FOOD REQUESTS -->
+
+        <a href="{{ url_for('admin_food_requests') }}" class="action-card">
+    <h3>Food Requests</h3>
+</a>
+
+        <!-- PRIORITY ALLOCATION -->
+
+        <a href="{{ url_for('admin_priority_allocation') }}" class="action-card">
+    <h3>Priority Based Allocation</h3>
+</a>
+
+        <!-- REPORTS -->
+
+       <a href="{{ url_for('admin_reports') }}" class="action-card">
+    <h3>Reports</h3>
+</a>
+
+
+        <!-- SETTINGS -->
+
+        <a href="{{ url_for('admin_settings') }}" class="action-card">
+    <h3>System Settings</h3>
+</a>
+
+        <!-- LOGOUT -->
+
+        <div class="logout">
+
+            <a
+                href="{{ url_for('admin_logout') }}">
+
+                Logout
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+                         MAIN CONTENT
+====================================================== -->
+
+<div class="main">
+
+
+    <!-- =================================================
+                            TOP BAR
+    ================================================== -->
+
+    <div class="topbar">
+
+
+        <div>
+
+            <h1>
+                Admin Dashboard
+            </h1>
+
+            <p>
+                Smart Food Donor Management System
+            </p>
+
+        </div>
+
+
+        <div class="admin-info">
+
+            <div class="admin-label">
+                Logged in as
+            </div>
+
+            <div class="admin-name">
+                {{ session.get('name', 'Admin') }}
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+                           WELCOME
+    ================================================== -->
+
+    <div class="welcome">
+
+
+        <h2>
+
+            Welcome,
+            {{ session.get('name', 'Admin') }}!
+
+        </h2>
+
+
+        <p>
+
+            Manage donors, NGOs, food donations,
+            food requests and system activities.
+
+        </p>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+                         SYSTEM OVERVIEW
+    ================================================== -->
+
+    <h2 class="section-title">
+
+        System Overview
+
+    </h2>
+
+
+    <div class="stats">
+
+
+        <!-- TOTAL DONORS -->
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Total Donors
+            </div>
+
+            <div class="stat-number">
+                {{ total_donors }}
+            </div>
+
+            <div class="stat-description">
+                Registered donors
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL NGOS -->
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Total NGOs
+            </div>
+
+            <div class="stat-number">
+                {{ total_ngos }}
+            </div>
+
+            <div class="stat-description">
+                Registered NGOs
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL DONATIONS -->
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Food Donations
+            </div>
+
+            <div class="stat-number">
+                {{ total_donations }}
+            </div>
+
+            <div class="stat-description">
+                Total food donations
+            </div>
+
+        </div>
+
+
+        <!-- AVAILABLE FOOD -->
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Available Food
+            </div>
+
+            <div class="stat-number">
+                {{ available_food }}
+            </div>
+
+            <div class="stat-description">
+                Currently available
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL REQUESTS -->
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Total Requests
+            </div>
+
+            <div class="stat-number">
+                {{ total_requests }}
+            </div>
+
+            <div class="stat-description">
+                Food requests
+            </div>
+
+        </div>
+
+
+        <!-- PENDING -->
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Pending Requests
+            </div>
+
+            <div class="stat-number">
+                {{ pending_requests }}
+            </div>
+
+            <div class="stat-description">
+                Waiting for approval
+            </div>
+
+        </div>
+
+
+        <!-- ACCEPTED -->
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Accepted Requests
+            </div>
+
+            <div class="stat-number">
+                {{ accepted_requests }}
+            </div>
+
+            <div class="stat-description">
+                Approved requests
+            </div>
+
+        </div>
+
+
+        <!-- REJECTED -->
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Rejected Requests
+            </div>
+
+            <div class="stat-number">
+                {{ rejected_requests }}
+            </div>
+
+            <div class="stat-description">
+                Rejected requests
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+                         QUICK MANAGEMENT
+    ================================================== -->
+
+    <h2 class="section-title">
+
+        Quick Management
+
+    </h2>
+
+
+    <div class="quick-actions">
+
+
+        <!-- MANAGE DONORS -->
+
+        <a
+            href="{{ url_for('admin_donors') }}"
+            class="action-card">
+
+            <h3>
+                Manage Donors
+            </h3>
+
+            <p>
+                View and manage all registered donors.
+            </p>
+
+        </a>
+
+
+        <!-- MANAGE NGOS -->
+
+        <a href="{{ url_for('admin_ngos') }}" class="action-card">
+    <h3>Manage NGOs</h3>
+</a>
+
+            <p>
+                View and manage registered NGOs.
+            </p>
+
+        </a>
+
+
+        <!-- DONATIONS -->
+
+        <a
+            href="#"
+            class="action-card">
+
+            <h3>
+                Food Donations
+            </h3>
+
+            <p>
+                View all food donations.
+            </p>
+
+        </a>
+
+
+        <!-- REQUESTS -->
+
+        <a
+            href="#"
+            class="action-card">
+
+            <h3>
+                Food Requests
+            </h3>
+
+            <p>
+                Review NGO food requests.
+            </p>
+
+        </a>
+
+
+        <!-- ALLOCATION -->
+
+        <a
+            href="{{ url_for('allocation') }}"
+            class="action-card">
+
+            <h3>
+                Priority Allocation
+            </h3>
+
+            <p>
+                Allocate food based on priority.
+            </p>
+
+        </a>
+
+
+        <!-- REPORTS -->
+
+        <a
+            href="#"
+            class="action-card">
+
+            <h3>
+                Reports
+            </h3>
+
+            <p>
+                View system reports.
+            </p>
+
+        </a>
+
+
+        <!-- SETTINGS -->
+
+        <a
+            href="#"
+            class="action-card">
+
+            <h3>
+                System Settings
+            </h3>
+
+            <p>
+                Manage system settings.
+            </p>
+
+        </a>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+                      RECENT DONATIONS
+    ================================================== -->
+
+    <div class="table-card">
+
+
+        <div class="table-header">
+
+            <h2>
+                Recent Food Donations
+            </h2>
+
+        </div>
+
+
+        {% if recent_donations %}
+
+
+        <div class="table-wrapper">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Food
+                        </th>
+
+                        <th>
+                            Donor
+                        </th>
+
+                        <th>
+                            Quantity
+                        </th>
+
+                        <th>
+                            Type
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Location
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for donation in recent_donations %}
+
+
+                    <tr>
+
+
+                        <td>
+                            {{ donation.id }}
+                        </td>
+
+
+                        <td>
+                            {{ donation.food_name }}
+                        </td>
+
+
+                        <td>
+                            {{ donation.donor_name or 'Unknown' }}
+                        </td>
+
+
+                        <td>
+                            {{ donation.quantity }}
+                        </td>
+
+
+                        <td>
+                            {{ donation.food_type }}
+                        </td>
+
+
+                        <td>
+
+
+                            {% set donation_status =
+                                (donation.status or '')|lower %}
+
+
+                            {% if donation_status == 'available' %}
+
+
+                                <span class="badge available">
+
+                                    Available
+
+                                </span>
+
+
+                            {% elif donation_status == 'requested' %}
+
+
+                                <span class="badge requested">
+
+                                    Requested
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span class="badge other-status">
+
+                                    {{ donation.status }}
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <td>
+                            {{ donation.location }}
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty">
+
+            No food donations found.
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+
+    <!-- =================================================
+                       RECENT REQUESTS
+    ================================================== -->
+
+    <div class="table-card">
+
+
+        <div class="table-header">
+
+            <h2>
+                Recent Food Requests
+            </h2>
+
+        </div>
+
+
+        {% if recent_requests %}
+
+
+        <div class="table-wrapper">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Food
+                        </th>
+
+                        <th>
+                            NGO
+                        </th>
+
+                        <th>
+                            Donor
+                        </th>
+
+                        <th>
+                            Quantity
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for req in recent_requests %}
+
+
+                    <tr>
+
+
+                        <td>
+                            {{ req.id }}
+                        </td>
+
+
+                        <td>
+                            {{ req.food_name or 'N/A' }}
+                        </td>
+
+
+                        <td>
+                            {{ req.ngo_name or 'N/A' }}
+                        </td>
+
+
+                        <td>
+                            {{ req.donor_name or 'N/A' }}
+                        </td>
+
+
+                        <td>
+                            {{ req.requested_quantity }}
+                        </td>
+
+
+                        <td>
+
+
+                            {% set request_status =
+                                (req.status or '')|lower %}
+
+
+                            {% if request_status == 'pending' %}
+
+
+                                <span class="badge pending">
+
+                                    Pending
+
+                                </span>
+
+
+                            {% elif request_status == 'accepted' %}
+
+
+                                <span class="badge accepted">
+
+                                    Accepted
+
+                                </span>
+
+
+                            {% elif request_status == 'rejected' %}
+
+
+                                <span class="badge rejected">
+
+                                    Rejected
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span class="badge other-status">
+
+                                    {{ req.status }}
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <td>
+
+
+                            {% if request_status == 'pending' %}
+
+
+                            <div class="action-buttons">
+
+
+                                <!-- APPROVE -->
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'admin_approve_request',
+                                        request_id=req.id
+                                    ) }}">
+
+
+                                    <button
+                                        type="submit"
+                                        class="btn approve">
+
+                                        Approve
+
+                                    </button>
+
+
+                                </form>
+
+
+                                <!-- REJECT -->
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'admin_reject_request',
+                                        request_id=req.id
+                                    ) }}">
+
+
+                                    <button
+                                        type="submit"
+                                        class="btn reject">
+
+                                        Reject
+
+                                    </button>
+
+
+                                </form>
+
+
+                            </div>
+
+
+                            {% else %}
+
+
+                            <span style="
+                                color:#94a3b8;
+                                font-size:11px;
+                            ">
+
+                                Processed
+
+                            </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty">
+
+            No food requests found.
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+
+    <!-- =================================================
+                           FOOTER
+    ================================================== -->
+
+    <div class="footer">
+
+        Smart Food Donor Management System
+        © 2026
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

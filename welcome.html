@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Welcome</title>
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial;
+
+            text-align: center;
+
+            padding-top: 180px;
+
+            background-image:
+            linear-gradient(
+                rgba(0,0,0,0.6),
+                rgba(0,0,0,0.6)
+            ),
+            url("{{ url_for('static', filename='image/ngo.jpg') }}");
+
+            background-size: cover;
+
+            background-position: center;
+
+            min-height: 100vh;
+
+            color: white;
+        }
+
+
+        button {
+
+            padding: 13px 30px;
+
+            margin: 10px;
+
+            font-size: 17px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <h1>
+        Welcome to Smart Food Donor
+    </h1>
+
+
+    <p>
+        Together we can reduce food waste
+        and help people in need.
+    </p>
+
+
+    <br>
+
+
+    <a href="{{ url_for('login') }}">
+
+        <button>
+            Login
+        </button>
+
+    </a>
+
+
+    <a href="{{ url_for('register') }}">
+
+        <button>
+            Registration
+        </button>
+
+    </a>
+
+</body>
+
+</html>

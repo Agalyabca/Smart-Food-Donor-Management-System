@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Details - Admin</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        .header {
+            background: #1f2937;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 25px;
+        }
+
+        .back-btn {
+            background: white;
+            color: #1f2937;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            color: #1f2937;
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 15px 5px;
+        }
+
+        .label {
+            width: 200px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .value {
+            flex: 1;
+            color: #222;
+        }
+
+        .donations {
+            margin-top: 30px;
+        }
+
+        .donations h2 {
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #1f2937;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+
+        <h1>Donor Details</h1>
+
+        <a href="{{ url_for('admin_donors') }}" class="back-btn">
+            ← Back to Donors
+        </a>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>Donor Information</h2>
+
+            <div class="detail-row">
+                <div class="label">Donor ID</div>
+                <div class="value">{{ donor.id }}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Name</div>
+                <div class="value">{{ donor.name }}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Email</div>
+                <div class="value">{{ donor.email }}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Phone</div>
+                <div class="value">{{ donor.phone }}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Role</div>
+                <div class="value">{{ donor.role }}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">OTP Verified</div>
+                <div class="value">{{ donor.otp_verified }}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Created At</div>
+                <div class="value">{{ donor.created_at }}</div>
+            </div>
+
+        </div>
+
+
+        <div class="card donations">
+
+            <h2>Food Donations</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Donation ID</th>
+                        <th>Food Name</th>
+                        <th>Quantity</th>
+                        <th>Food Type</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% if donations %}
+
+                        {% for donation in donations %}
+
+                        <tr>
+                            <td>{{ donation.id }}</td>
+                            <td>{{ donation.food_name }}</td>
+                            <td>{{ donation.quantity }}</td>
+                            <td>{{ donation.food_type }}</td>
+                            <td>{{ donation.location }}</td>
+                            <td>{{ donation.status }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="6" class="no-data">
+                                No food donations found for this donor.
+                            </td>
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

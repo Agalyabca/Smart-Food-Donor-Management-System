@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="donor-navbar">
+
+        <h2>Smart Food Donor</h2>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+
+    <div class="donor-container">
+
+        <div class="donor-welcome">
+
+            <h1>Donor Dashboard</h1>
+
+            <p>
+                Welcome, {{ name }}
+            </p>
+
+            <p>
+                Manage your food donations here.
+            </p>
+
+        </div>
+
+
+        <div class="donor-cards">
+
+
+            <!-- DONATE FOOD -->
+
+            <div class="donor-card">
+
+                <div class="card-icon">🍱</div>
+
+                <h3>Donate Food</h3>
+
+                <p>
+                    Add your food donation details.
+                </p>
+
+                <a href="/donor/donate-food">
+                    Donate Food
+                </a>
+
+            </div>
+
+
+            <!-- MY DONATIONS -->
+
+            <div class="donor-card">
+
+                <div class="card-icon">📋</div>
+
+                <h3>My Donations</h3>
+
+                <p>
+                    View all food donations given by you.
+                </p>
+
+                <a href="/donor/my-donations">
+                    My Donations
+                </a>
+
+            </div>
+
+
+            <!-- NGO REQUEST -->
+
+            <div class="donor-card">
+
+                <div class="card-icon">📩</div>
+
+                <h3>NGO Requests</h3>
+
+                <p>
+                    View NGO requests for your food.
+                </p>
+
+                <a href="/donor/ngo-requests">
+                    View Requests
+                </a>
+
+            </div>
+
+
+            <!-- FEEDBACK -->
+
+            <div class="donor-card">
+
+                <div class="card-icon">⭐</div>
+
+                <h3>Feedback</h3>
+
+                <p>
+                    Give your feedback.
+                </p>
+
+                <a href="/donor/feedback">
+                    Feedback
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

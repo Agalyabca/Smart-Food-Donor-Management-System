@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Request Food - NGO</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f6;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #064e3b;
+            margin-bottom: 20px;
+        }
+
+        .food-info {
+            background: #ecfdf5;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .food-info p {
+            margin: 8px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #059669;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #047857;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 18px;
+            color: #047857;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="box">
+
+        <h1>📋 Request Food</h1>
+
+        <div class="food-info">
+
+            <h2>{{ food.food_name }}</h2>
+
+            <p>
+                <strong>Available Quantity:</strong>
+                {{ food.quantity }}
+            </p>
+
+            <p>
+                <strong>Food Type:</strong>
+                {{ food.food_type or 'Not specified' }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ food.location }}
+            </p>
+
+            <p>
+                <strong>Expiry:</strong>
+                {{ food.expiry_time or 'Not specified' }}
+            </p>
+
+        </div>
+
+
+        <form method="POST">
+
+            <label>
+                Required Quantity *
+            </label>
+
+            <input
+                type="number"
+                name="requested_quantity"
+                min="1"
+                max="{{ food.quantity }}"
+                placeholder="Enter required quantity"
+                required
+            >
+
+
+            <button type="submit">
+                Send Request
+            </button>
+
+        </form>
+
+
+        <a
+            href="{{ url_for('ngo_available_food') }}"
+            class="back">
+            ← Back to Available Food
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

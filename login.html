@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Smart Food Donor</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e8f5e9,
+                    #f1f8e9,
+                    #ffffff
+                );
+
+        }
+
+
+        /* NAVBAR */
+
+        .navbar {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            height: 70px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 0 7%;
+
+            background: white;
+
+            box-shadow:
+                0 2px 12px rgba(0,0,0,0.08);
+
+        }
+
+
+        .logo {
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            color: #2e7d32;
+
+        }
+
+
+        .navbar a {
+
+            text-decoration: none;
+
+            color: #333;
+
+            margin-left: 25px;
+
+            font-weight: 600;
+
+        }
+
+
+        .navbar a:hover {
+
+            color: #2e7d32;
+
+        }
+
+
+        /* LOGIN CARD */
+
+        .login-card {
+
+            width: 400px;
+
+            max-width: 92%;
+
+            background: white;
+
+            padding: 40px 32px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 12px 35px rgba(0,0,0,0.12);
+
+            text-align: center;
+
+        }
+
+
+        /* ICON */
+
+        .login-icon {
+
+            width: 75px;
+
+            height: 75px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 50%;
+
+            background: #2e7d32;
+
+            color: white;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 34px;
+
+        }
+
+
+        h1 {
+
+            color: #1b5e20;
+
+            font-size: 28px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .subtitle {
+
+            color: #777;
+
+            font-size: 14px;
+
+            margin-bottom: 28px;
+
+        }
+
+
+        /* FORM */
+
+        .form-group {
+
+            text-align: left;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #333;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+        }
+
+
+        .form-group input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            font-size: 15px;
+
+        }
+
+
+        .form-group input:focus {
+
+            border-color: #2e7d32;
+
+            box-shadow:
+                0 0 0 3px rgba(46,125,50,0.10);
+
+        }
+
+
+        /* LOGIN BUTTON */
+
+        .login-btn {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #2e7d32;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+
+        .login-btn:hover {
+
+            background: #1b5e20;
+
+            transform: translateY(-1px);
+
+        }
+
+
+        /* REGISTER */
+
+        .register-text {
+
+            margin-top: 22px;
+
+            color: #777;
+
+            font-size: 14px;
+
+        }
+
+
+        .register-text a {
+
+            color: #2e7d32;
+
+            font-weight: bold;
+
+            text-decoration: none;
+
+        }
+
+
+        .register-text a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* SECURITY */
+
+        .security {
+
+            margin-top: 22px;
+
+            padding: 11px;
+
+            border-radius: 9px;
+
+            background: #f5f9f5;
+
+            color: #777;
+
+            font-size: 12px;
+
+        }
+
+
+        /* MOBILE */
+
+        @media(max-width:600px) {
+
+            .navbar {
+
+                padding: 0 5%;
+
+            }
+
+            .logo {
+
+                font-size: 18px;
+
+            }
+
+            .navbar a {
+
+                margin-left: 10px;
+
+            }
+
+            .login-card {
+
+                margin-top: 30px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        🍲 Smart Food Donor
+    </div>
+
+    <nav>
+
+        <a href="{{ url_for('index') }}">
+            Home
+        </a>
+
+        <a href="{{ url_for('register') }}">
+            Register
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- ================= LOGIN ================= -->
+
+<div class="login-card">
+
+
+    <div class="login-icon">
+        🔐
+    </div>
+
+
+    <h1>
+        Welcome Back
+    </h1>
+
+
+    <p class="subtitle">
+        Login to your Smart Food Donor account
+    </p>
+
+
+    <!-- FLASH MESSAGE -->
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <p style="
+                    background:#fff3cd;
+                    color:#856404;
+                    padding:10px;
+                    border-radius:8px;
+                    margin-bottom:15px;
+                    font-size:14px;
+                ">
+
+                    {{ message }}
+
+                </p>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- LOGIN FORM -->
+
+    <form
+        action="{{ url_for('login') }}"
+        method="POST"
+    >
+
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+
+            <label>
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="form-group">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+        </div>
+
+
+        <!-- BUTTON -->
+
+        <button
+            type="submit"
+            class="login-btn"
+        >
+
+            Login & Continue
+
+        </button>
+
+
+    </form>
+
+
+    <!-- REGISTER -->
+
+    <div class="register-text">
+
+        Don't have an account?
+
+        <a href="{{ url_for('register') }}">
+            Create Account
+        </a>
+
+    </div>
+
+
+    <!-- SECURITY -->
+
+    <div class="security">
+
+        🔒 Secure login with OTP verification
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
+

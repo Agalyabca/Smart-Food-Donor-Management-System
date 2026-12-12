@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Pickup</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f5f8f6;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #064e3b, #10b981);
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 { margin-top: 0; }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .card h2 { color: #064e3b; }
+
+        .card p {
+            color: #546e7a;
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .empty {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        .empty h2 { color: #064e3b; }
+
+        .back {
+            color: white;
+            text-decoration: none;
+        }
+
+        .action-btn {
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 12px;
+            margin-right: 8px;
+        }
+
+        .notify-btn { background: #2563eb; }
+        .notify-btn:hover { background: #1d4ed8; }
+
+        .pickup-btn { background: #064e3b; }
+        .pickup-btn:hover { background: #10b981; }
+
+        .flash-message {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .notice {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>🚚 Confirm Food Pickup</h1>
+        <p>Notify the donor before travelling to collect the food.</p>
+
+        <a href="{{ url_for('ngo_dashboard') }}" class="back">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if requests %}
+        {% for item in requests %}
+            <div class="card">
+                <h2>{{ item.food_name }}</h2>
+
+                <p><strong>Request ID:</strong> {{ item.id }}</p>
+                <p><strong>Requested Quantity:</strong> {{ item.requested_quantity }}</p>
+                <p><strong>Available Food Quantity:</strong> {{ item.quantity }}</p>
+                <p><strong>Pickup Location:</strong> {{ item.location }}</p>
+                <p><strong>Expiry:</strong> {{ item.expiry_time }}</p>
+                <p><strong>Status:</strong> {{ item.status }}</p>
+
+                {% if item.status|lower == 'accepted' %}
+
+                    <form method="POST"
+                          action="{{ url_for('notify_donor_pickup_planned', request_id=item.id) }}"
+                          onsubmit="return confirm('Notify the donor that your NGO plans to pick up this food?');">
+
+                        <button type="submit" class="action-btn notify-btn">
+                            Notify Donor — Pickup Planned
+                        </button>
+                    </form>
+
+                    <div class="notice">
+                        Please notify the donor before travelling. Confirm Pickup
+                        only after the food has actually been collected.
+                    </div>
+
+                    <form method="POST"
+                          action="{{ url_for('confirm_pickup', request_id=item.id) }}"
+                          onsubmit="return confirm('Has your NGO actually collected this food? Confirm only if pickup is complete.');">
+
+                        <button type="submit" class="action-btn pickup-btn">
+                            Confirm Actual Pickup
+                        </button>
+                    </form>
+
+                {% elif item.status|lower == 'picked up' %}
+
+                    <p><strong>Pickup Status:</strong> Food Picked Up</p>
+
+                {% else %}
+
+                    <p>Pickup notification is available after the request is accepted.</p>
+
+                {% endif %}
+            </div>
+        {% endfor %}
+
+    {% else %}
+        <div class="empty">
+            <h2>No accepted food is waiting for pickup.</h2>
+            <p>Accepted food requests will appear here.</p>
+        </div>
+    {% endif %}
+
+</div>
+</body>
+</html>

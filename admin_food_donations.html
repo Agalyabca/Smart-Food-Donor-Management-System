@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Donations - Admin Panel</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            width: 250px;
+            background: #111827;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 23px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 7px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+            color: #111827;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #6b7280;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #4b5563;
+        }
+
+        /* ================= SEARCH ================= */
+
+        .search-box {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-box input:focus {
+            border-color: #2563eb;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1250px;
+        }
+
+        th {
+            background: #1f2937;
+            color: white;
+            padding: 13px 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 13px 10px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        /* ================= STATUS ================= */
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .available {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .requested {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .accepted {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .completed {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .default-status {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: #6b7280;
+        }
+
+        /* ================= FLASH ================= */
+
+        .flash-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px 15px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+                width: calc(100% - 210px);
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+            }
+
+            .container {
+                display: block;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <div class="sidebar">
+
+        <h2>Admin Panel</h2>
+
+        <a href="{{ url_for('admin') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_donors') }}">
+            Manage Donors
+        </a>
+
+        <a href="{{ url_for('admin_ngos') }}">
+            Manage NGOs
+        </a>
+
+        <a href="{{ url_for('admin_food_donations') }}" class="active">
+            Food Donations
+        </a>
+
+        <a href="#">
+            Food Requests
+        </a>
+
+        <a href="{{ url_for('allocation') }}">
+            Priority Allocation
+        </a>
+
+        <a href="#">
+            Reports
+        </a>
+
+        <a href="#">
+            System Settings
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="main">
+
+        <div class="topbar">
+
+            <h1>Food Donations</h1>
+
+            <a href="{{ url_for('admin') }}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <!-- ================= FLASH MESSAGE ================= -->
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- ================= SEARCH ================= -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="donationSearch"
+                placeholder="Search by donor, food name, food type or location..."
+                onkeyup="searchDonations()"
+            >
+
+        </div>
+
+
+        <!-- ================= DONATION TABLE ================= -->
+
+        <div class="table-card">
+
+            {% if donations %}
+
+            <table id="donationTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Donor</th>
+
+                        <th>Food Name</th>
+
+                        <th>Quantity</th>
+
+                        <th>Food Type</th>
+
+                        <th>Prepared Time</th>
+
+                        <th>Expiry Time</th>
+
+                        <th>Location</th>
+
+                        <th>Status</th>
+
+                        <th>Created Date</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for donation in donations %}
+
+                    <tr>
+
+                        <td>
+                            {{ donation.id }}
+                        </td>
+
+
+                        <td>
+
+                            <strong>
+                                {{ donation.donor_name }}
+                            </strong>
+
+                            <br>
+
+                            <small>
+                                {{ donation.donor_email }}
+                            </small>
+
+                        </td>
+
+
+                        <td>
+                            {{ donation.food_name }}
+                        </td>
+
+
+                        <td>
+                            {{ donation.quantity }}
+                        </td>
+
+
+                        <td>
+                            {{ donation.food_type }}
+                        </td>
+
+
+                        <td>
+                            {{ donation.prepared_time }}
+                        </td>
+
+
+                        <td>
+                            {{ donation.expiry_time }}
+                        </td>
+
+
+                        <td>
+                            {{ donation.location }}
+                        </td>
+
+
+                        <td>
+
+                            {% set current_status = donation.status|string|lower %}
+
+                            {% if current_status == "available" %}
+
+                                <span class="status available">
+                                    Available
+                                </span>
+
+                            {% elif current_status == "requested" %}
+
+                                <span class="status requested">
+                                    Requested
+                                </span>
+
+                            {% elif current_status == "accepted" %}
+
+                                <span class="status accepted">
+                                    Accepted
+                                </span>
+
+                            {% elif current_status == "rejected" %}
+
+                                <span class="status rejected">
+                                    Rejected
+                                </span>
+
+                            {% elif current_status == "completed" %}
+
+                                <span class="status completed">
+                                    Completed
+                                </span>
+
+                            {% else %}
+
+                                <span class="status default-status">
+                                    {{ donation.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+                            {{ donation.created_at }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+                <div class="empty-message">
+                    No food donations found.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= SEARCH SCRIPT ================= -->
+
+<script>
+
+function searchDonations() {
+
+    const input = document
+        .getElementById("donationSearch")
+        .value
+        .toLowerCase();
+
+    const table = document
+        .getElementById("donationTable");
+
+    if (!table) {
+        return;
+    }
+
+    const rows = table
+        .getElementsByTagName("tbody")[0]
+        .getElementsByTagName("tr");
+
+
+    for (let i = 0; i < rows.length; i++) {
+
+        const rowText = rows[i]
+            .innerText
+            .toLowerCase();
+
+        if (rowText.includes(input)) {
+
+            rows[i].style.display = "";
+
+        } else {
+
+            rows[i].style.display = "none";
+
+        }
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

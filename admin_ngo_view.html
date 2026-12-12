@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NGO Details - Smart Food Donor</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #111827;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 35px;
+            padding-left: 10px;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .menu-title {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            margin: 0 0 12px 10px;
+            letter-spacing: 1px;
+        }
+
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: #d1d5db;
+            padding: 13px 14px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover {
+            background: #1f2937;
+            color: white;
+        }
+
+        .menu .active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        .logout a {
+            background: #dc2626;
+            color: white;
+            text-align: center;
+        }
+
+        .logout a:hover {
+            background: #b91c1c;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            color: #111827;
+        }
+
+        .admin-name {
+            background: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            font-size: 14px;
+        }
+
+        /* ================= BACK BUTTON ================= */
+
+        .back-button {
+            display: inline-block;
+            text-decoration: none;
+            background: #374151;
+            color: white;
+            padding: 10px 17px;
+            border-radius: 7px;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .back-button:hover {
+            background: #1f2937;
+        }
+
+        /* ================= NGO CARD ================= */
+
+        .ngo-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+            margin-bottom: 25px;
+        }
+
+        .ngo-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .ngo-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .ngo-header h2 {
+            font-size: 22px;
+            color: #111827;
+            margin-bottom: 5px;
+        }
+
+        .ngo-header p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* ================= DETAILS ================= */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 9px;
+            padding: 16px;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: #111827;
+            word-break: break-word;
+        }
+
+        /* ================= SUMMARY ================= */
+
+        .summary {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .summary-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 13px 18px;
+            border-radius: 8px;
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+
+        /* ================= SECTION ================= */
+
+        .section-title {
+            margin: 30px 0 15px;
+            font-size: 21px;
+            color: #111827;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th {
+            background: #f3f4f6;
+            color: #374151;
+            text-align: left;
+            padding: 13px;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        /* ================= STATUS ================= */
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .accepted {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .other {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        /* ================= NO DATA ================= */
+
+        .no-data {
+            text-align: center;
+            padding: 35px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+            }
+
+            .details-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logout {
+                position: relative;
+                left: 0;
+                right: 0;
+                bottom: auto;
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        Smart <span>Food</span> Donor
+    </div>
+
+    <div class="menu-title">
+        Admin Panel
+    </div>
+
+    <div class="menu">
+
+        <a href="{{ url_for('admin') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_donors') }}">
+            Manage Donors
+        </a>
+
+        <a href="{{ url_for('admin_ngos') }}" class="active">
+            Manage NGOs
+        </a>
+
+        <a href="#">
+            Food Donations
+        </a>
+
+        <a href="#">
+            Food Requests
+        </a>
+
+        <a href="{{ url_for('allocation') }}">
+            Priority Allocation
+        </a>
+
+        <a href="#">
+            Reports
+        </a>
+
+        <a href="#">
+            System Settings
+        </a>
+
+        <div class="logout">
+
+            <a href="{{ url_for('admin_logout') }}">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>
+            NGO Details
+        </h1>
+
+        <div class="admin-name">
+            Admin
+        </div>
+
+    </div>
+
+
+    <!-- BACK BUTTON -->
+
+    <a href="{{ url_for('admin_ngos') }}" class="back-button">
+        ← Back to Manage NGOs
+    </a>
+
+
+    <!-- ================= NGO INFORMATION ================= -->
+
+    <div class="ngo-card">
+
+        <div class="ngo-header">
+
+            <div class="ngo-icon">
+                {{ ngo.ngo_name[0]|upper }}
+            </div>
+
+            <div>
+
+                <h2>
+                    {{ ngo.ngo_name }}
+                </h2>
+
+                <p>
+                    NGO ID: #{{ ngo.id }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="details-grid">
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    NGO ID
+                </div>
+
+                <div class="detail-value">
+                    {{ ngo.id }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    NGO Name
+                </div>
+
+                <div class="detail-value">
+                    {{ ngo.ngo_name }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    Contact Name
+                </div>
+
+                <div class="detail-value">
+                    {{ ngo.name }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    Email
+                </div>
+
+                <div class="detail-value">
+                    {{ ngo.email }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    Phone
+                </div>
+
+                <div class="detail-value">
+                    {{ ngo.phone }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    People in Need
+                </div>
+
+                <div class="detail-value">
+                    {{ ngo.people_in_need }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    Address
+                </div>
+
+                <div class="detail-value">
+                    {{ ngo.address }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    Urgency
+                </div>
+
+                <div class="detail-value">
+
+                    {% if ngo.urgency is not none %}
+
+                        {% if ngo.urgency|int >= 3 %}
+                            High
+                        {% elif ngo.urgency|int == 2 %}
+                            Medium
+                        {% elif ngo.urgency|int == 1 %}
+                            Low
+                        {% else %}
+                            Normal
+                        {% endif %}
+
+                    {% else %}
+
+                        Not Set
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    Registered Date
+                </div>
+
+                <div class="detail-value">
+                    {{ ngo.created_at }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary">
+
+            <div class="summary-box">
+                Total Food Requests: {{ total_requests }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOD REQUEST HISTORY ================= -->
+
+    <h2 class="section-title">
+        Food Request History
+    </h2>
+
+
+    <div class="table-card">
+
+        {% if requests %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Request ID</th>
+                    <th>Food Name</th>
+                    <th>Food Type</th>
+                    <th>Available Quantity</th>
+                    <th>Requested Quantity</th>
+                    <th>Donor</th>
+                    <th>Location</th>
+                    <th>Request Time</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for req in requests %}
+
+                <tr>
+
+                    <td>
+                        {{ req.id }}
+                    </td>
+
+                    <td>
+                        {{ req.food_name }}
+                    </td>
+
+                    <td>
+                        {{ req.food_type }}
+                    </td>
+
+                    <td>
+                        {{ req.quantity }}
+                    </td>
+
+                    <td>
+                        {{ req.requested_quantity }}
+                    </td>
+
+                    <td>
+                        {{ req.donor_name }}
+                    </td>
+
+                    <td>
+                        {{ req.location }}
+                    </td>
+
+                    <td>
+                        {{ req.request_time }}
+                    </td>
+
+                    <td>
+
+                        {% set status = req.status|lower %}
+
+                        {% if status == 'pending' %}
+
+                            <span class="status pending">
+                                Pending
+                            </span>
+
+                        {% elif status == 'accepted' %}
+
+                            <span class="status accepted">
+                                Accepted
+                            </span>
+
+                        {% elif status == 'rejected' %}
+
+                            <span class="status rejected">
+                                Rejected
+                            </span>
+
+                        {% else %}
+
+                            <span class="status other">
+                                {{ req.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="no-data">
+            This NGO has not made any food requests yet.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

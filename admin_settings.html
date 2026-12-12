@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>System Settings - Smart Food Donor</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #1f2937;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 22px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #374151;
+            color: white;
+        }
+
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+        }
+
+        /* =========================
+           SETTINGS CARD
+        ========================= */
+
+        .settings-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .settings-card h2 {
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .settings-card p {
+            color: #6b7280;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           SETTING ROW
+        ========================= */
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h3 {
+            font-size: 16px;
+            color: #111827;
+            margin-bottom: 5px;
+        }
+
+        .setting-info span {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status.active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.info {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                padding: 20px;
+            }
+
+            .setting-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <div class="sidebar">
+
+        <h2>Admin Panel</h2>
+
+        <a href="{{ url_for('admin') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_donors') }}">
+            Manage Donors
+        </a>
+
+        <a href="{{ url_for('admin_ngos') }}">
+            Manage NGOs
+        </a>
+
+        <a href="{{ url_for('admin_food_donations') }}">
+            Food Donations
+        </a>
+
+        <a href="{{ url_for('admin_food_requests') }}">
+            Food Requests
+        </a>
+
+        <a href="{{ url_for('admin_priority_allocation') }}">
+            Priority Based Allocation
+        </a>
+
+        <a href="{{ url_for('admin_reports') }}">
+            Reports
+        </a>
+
+        <a href="{{ url_for('admin_settings') }}" class="active">
+            System Settings
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <div class="main">
+
+        <div class="header">
+
+            <h1>System Settings</h1>
+
+            <p>
+                View the current configuration and status of the
+                Smart Food Donor Management System.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             SYSTEM INFORMATION
+        ========================= -->
+
+        <div class="settings-card">
+
+            <h2>System Information</h2>
+
+            <p>
+                Basic information about the Smart Food Donor
+                Management System.
+            </p>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <h3>System Name</h3>
+
+                    <span>
+                        Smart Food Donor Management System
+                    </span>
+
+                </div>
+
+                <span class="status active">
+                    Active
+                </span>
+
+            </div>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <h3>Application</h3>
+
+                    <span>
+                        Flask Web Application
+                    </span>
+
+                </div>
+
+                <span class="status active">
+                    Running
+                </span>
+
+            </div>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <h3>Database</h3>
+
+                    <span>
+                        MySQL Database
+                    </span>
+
+                </div>
+
+                <span class="status active">
+                    Connected
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             USER MODULES
+        ========================= -->
+
+        <div class="settings-card">
+
+            <h2>User Modules</h2>
+
+            <p>
+                Main user modules available in the system.
+            </p>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <h3>Donor Module</h3>
+
+                    <span>
+                        Food donation management
+                    </span>
+
+                </div>
+
+                <span class="status active">
+                    Enabled
+                </span>
+
+            </div>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <h3>NGO Module</h3>
+
+                    <span>
+                        Food request and distribution management
+                    </span>
+
+                </div>
+
+                <span class="status active">
+                    Enabled
+                </span>
+
+            </div>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <h3>Admin Module</h3>
+
+                    <span>
+                        System administration and monitoring
+                    </span>
+
+                </div>
+
+                <span class="status active">
+                    Enabled
+                </span>
+
+            </div>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <h3>Priority Allocation</h3>
+
+                    <span>
+                        Priority based food allocation
+                    </span>
+
+                </div>
+
+                <span class="status info">
+                    Available
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             SECURITY
+        ========================= -->
+
+        <div class="settings-card">
+
+            <h2>Security</h2>
+
+            <p>
+                Authentication and security features used by
+                the application.
+            </p>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <h3>Admin Authentication</h3>
+
+                    <span>
+                        Admin login authentication
+                    </span>
+
+                </div>
+
+                <span class="status active">
+                    Enabled
+                </span>
+
+            </div>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <h3>OTP Verification</h3>
+
+                    <span>
+                        Phone based OTP verification
+                    </span>
+
+                </div>
+
+                <span class="status active">
+                    Enabled
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

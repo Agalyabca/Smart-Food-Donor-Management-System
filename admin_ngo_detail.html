@@ -1,0 +1,157 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NGO Details</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #333;
+        }
+
+        .header {
+            background: #263238;
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #263238;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 15px;
+        }
+
+        .detail {
+            display: flex;
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .label {
+            width: 200px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .value {
+            flex: 1;
+            color: #222;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 20px;
+            background: #263238;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            background: #37474f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>NGO Details</h1>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>{{ ngo.ngo_name }}</h2>
+
+            <div class="detail">
+                <div class="label">NGO ID</div>
+                <div class="value">{{ ngo.id }}</div>
+            </div>
+
+            <div class="detail">
+                <div class="label">NGO Name</div>
+                <div class="value">{{ ngo.ngo_name }}</div>
+            </div>
+
+            <div class="detail">
+                <div class="label">Address</div>
+                <div class="value">{{ ngo.address }}</div>
+            </div>
+
+            <div class="detail">
+                <div class="label">People in Need</div>
+                <div class="value">{{ ngo.people_in_need }}</div>
+            </div>
+
+            <div class="detail">
+                <div class="label">Urgency</div>
+                <div class="value">{{ ngo.urgency }}</div>
+            </div>
+
+            <div class="detail">
+                <div class="label">Latitude</div>
+                <div class="value">{{ ngo.latitude }}</div>
+            </div>
+
+            <div class="detail">
+                <div class="label">Longitude</div>
+                <div class="value">{{ ngo.longitude }}</div>
+            </div>
+
+            {% if ngo.email %}
+            <div class="detail">
+                <div class="label">Email</div>
+                <div class="value">{{ ngo.email }}</div>
+            </div>
+            {% endif %}
+
+            {% if ngo.phone %}
+            <div class="detail">
+                <div class="label">Phone</div>
+                <div class="value">{{ ngo.phone }}</div>
+            </div>
+            {% endif %}
+
+            <a href="{{ url_for('admin_ngos') }}" class="back-btn">
+                ← Back to Manage NGOs
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+```

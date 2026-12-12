@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Smart Food Donor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="register-page">
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            🍲 Smart Food Donor
+        </div>
+
+
+        <nav>
+
+            <a href="{{ url_for('index') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         REGISTRATION SECTION
+    ====================================================== -->
+
+    <section class="register-section">
+
+        <div class="register-card">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <div class="register-header">
+
+                <div class="register-icon">
+                    📝
+                </div>
+
+                <h1>
+                    Create Your Account
+                </h1>
+
+                <p>
+                    Join Smart Food Donor and make a difference
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FLASH MESSAGE
+            ================================================== -->
+
+            {% with messages = get_flashed_messages() %}
+
+                {% if messages %}
+
+                    <div class="register-message">
+
+                        {% for message in messages %}
+
+                            <p>
+                                {{ message }}
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+
+            <!-- =================================================
+                 REGISTRATION FORM
+
+                 IMPORTANT:
+                 method = POST
+                 action = /register
+            ================================================== -->
+
+            <form
+                action="{{ url_for('register') }}"
+                method="POST"
+                autocomplete="off"
+            >
+
+
+                <!-- =================================================
+                     FULL NAME
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- =================================================
+                     EMAIL
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- =================================================
+                     MOBILE NUMBER
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Mobile Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter 10-digit mobile number"
+                        maxlength="10"
+                        minlength="10"
+                        pattern="[0-9]{10}"
+                        inputmode="numeric"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PASSWORD
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ROLE
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label>
+                        Select Your Role
+                    </label>
+
+
+                    <div class="role-container">
+
+
+                        <!-- ================= DONOR ================= -->
+
+                        <label class="role-option">
+
+                            <input
+                                type="radio"
+                                name="role"
+                                value="donor"
+                                required
+                            >
+
+                            <div class="role-box">
+
+                                <div class="role-icon">
+                                    👤
+                                </div>
+
+                                <h3>
+                                    Donor
+                                </h3>
+
+                                <p>
+                                    Donate surplus food
+                                    to people in need.
+                                </p>
+
+                            </div>
+
+                        </label>
+
+
+
+                        <!-- ================= NGO ================= -->
+
+                        <label class="role-option">
+
+                            <input
+                                type="radio"
+                                name="role"
+                                value="ngo"
+                                required
+                            >
+
+                            <div class="role-box">
+
+                                <div class="role-icon">
+                                    🏢
+                                </div>
+
+                                <h3>
+                                    NGO
+                                </h3>
+
+                                <p>
+                                    Request food for
+                                    people in need.
+                                </p>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     SUBMIT BUTTON
+                ================================================== -->
+
+                <button
+                    type="submit"
+                    class="register-submit"
+                >
+
+                    Continue to Verification
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- =================================================
+                 LOGIN FOOTER
+            ================================================== -->
+
+            <div class="register-footer">
+
+                <p>
+
+                    Already have an account?
+
+                    <a href="{{ url_for('login') }}">
+                        Login
+                    </a>
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+</body>
+
+</html>

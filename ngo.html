@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NGO Dashboard - Smart Food Donor</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f8f6;
+            color: #263238;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(180deg, #064e3b, #047857);
+            padding: 25px 18px;
+            color: white;
+            overflow-y: auto;
+        }
+
+        .brand {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 25px;
+        }
+
+        .brand .logo {
+            font-size: 45px;
+            margin-bottom: 8px;
+        }
+
+        .brand h2 {
+            font-size: 20px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #bbf7d0;
+            margin-top: 5px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #a7f3d0;
+            text-transform: uppercase;
+            margin: 15px 12px 10px;
+            letter-spacing: 1px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin-bottom: 6px;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: rgba(255,255,255,0.18);
+        }
+
+        .menu-icon {
+            width: 25px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .logout {
+            margin-top: 20px;
+            background: #dc2626 !important;
+        }
+
+        .logout:hover {
+            background: #b91c1c !important;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            background: white;
+            border-radius: 16px;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .topbar-left h1 {
+            font-size: 25px;
+            color: #064e3b;
+            margin-bottom: 5px;
+        }
+
+        .topbar-left p {
+            font-size: 13px;
+            color: #78909c;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: #d1fae5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+        }
+
+        .profile-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #064e3b;
+        }
+
+        .profile-role {
+            font-size: 11px;
+            color: #78909c;
+            margin-top: 3px;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            background: linear-gradient(135deg, #064e3b, #10b981);
+            border-radius: 18px;
+            padding: 30px;
+            color: white;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome::after {
+            content: "🍱";
+            position: absolute;
+            right: 45px;
+            top: 25px;
+            font-size: 90px;
+            opacity: 0.15;
+        }
+
+        .welcome h2 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            max-width: 700px;
+            line-height: 1.6;
+            font-size: 14px;
+            color: #ecfdf5;
+        }
+
+        /* CARDS */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            color: #064e3b;
+            font-size: 21px;
+        }
+
+        .section-heading span {
+            font-size: 12px;
+            color: #78909c;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 23px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            transition: 0.3s;
+            border: 1px solid #e5e7eb;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            background: #ecfdf5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            color: #064e3b;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 12px;
+            color: #78909c;
+            line-height: 1.5;
+            min-height: 38px;
+        }
+
+        .card-button {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 9px 15px;
+            border-radius: 8px;
+            background: #059669;
+            color: white;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card-button:hover {
+            background: #047857;
+        }
+
+        /* DATA SECTIONS */
+
+        .data-section {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 28px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+
+        .data-section h2 {
+            color: #064e3b;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .food-box {
+            border: 1px solid #d1fae5;
+            border-radius: 14px;
+            padding: 18px;
+            background: #fafffc;
+        }
+
+        .food-box h3 {
+            color: #065f46;
+            margin-bottom: 10px;
+        }
+
+        .food-box p {
+            font-size: 13px;
+            margin: 6px 0;
+            color: #546e7a;
+        }
+
+        .request-form {
+            margin-top: 15px;
+        }
+
+        .request-form input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .request-form button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #059669;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .request-form button:hover {
+            background: #047857;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 13px;
+        }
+
+        th {
+            background: #ecfdf5;
+            color: #065f46;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .accepted {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .picked {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .distributed {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+
+        .action-button {
+            display: inline-block;
+            padding: 7px 10px;
+            border-radius: 7px;
+            background: #059669;
+            color: white;
+            text-decoration: none;
+            font-size: 11px;
+            margin: 2px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #78909c;
+        }
+
+        /* FLOW */
+
+        .flow-section {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 28px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+
+        .flow-section h2 {
+            color: #064e3b;
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .flow-item {
+            flex: 1;
+            text-align: center;
+            background: #f0fdf4;
+            border-radius: 12px;
+            padding: 16px 8px;
+            color: #065f46;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .flow-icon {
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .arrow {
+            color: #10b981;
+            font-size: 20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1200px) {
+
+            .cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .food-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 950px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .flow {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow {
+                flex-direction: column;
+            }
+
+            .flow-item {
+                width: 100%;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo">🍱</div>
+
+        <h2>Smart Food Donor</h2>
+
+        <p>NGO Management Panel</p>
+
+    </div>
+
+
+    <div class="menu">
+
+        <div class="menu-title">
+            Main Menu
+        </div>
+
+
+        <a href="#dashboard"
+           class="active">
+
+            <span class="menu-icon">🏠</span>
+
+            Dashboard
+
+        </a>
+
+
+        <!-- MODIFIED: View Available Food -->
+
+        <a href="{{ url_for('ngo_available_food') }}">
+
+            <span class="menu-icon">🍱</span>
+
+            View Available Food
+
+        </a>
+
+
+        <a href="{{ url_for('ngo_food_requests') }}">
+
+    <span class="menu-icon">📋</span>
+
+    Requested Food
+
+</a>
+
+
+        <a href="{{ url_for('ngo_accepted_food') }}"
+   class="card-button">
+
+    View Accepted →
+
+</a>
+
+        <a href="#rejected">
+
+            <span class="menu-icon">❌</span>
+
+            Rejected Food
+
+        </a>
+        
+
+
+
+
+        <a href="#pickup">
+
+            <span class="menu-icon">🚚</span>
+
+            Confirm Food Pickup
+
+        </a>
+
+
+        <a href="#distributed">
+
+            <span class="menu-icon">📦</span>
+
+            Distributed Food
+
+        </a>
+
+
+        <div class="menu-title">
+
+            Support
+
+        </div>
+
+
+        <a href="#feedback">
+
+            <span class="menu-icon">💬</span>
+
+            Give Feedback
+
+        </a>
+
+
+        <a href="{{ url_for('logout') }}"
+           class="logout">
+
+            <span class="menu-icon">🚪</span>
+
+            Logout
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="main"
+     id="dashboard">
+
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+        <div class="topbar-left">
+
+            <h1>NGO Dashboard</h1>
+
+            <p>
+                Smart Food Donor Management System
+            </p>
+
+        </div>
+
+
+        <div class="profile">
+
+            <div class="profile-icon">
+                👤
+            </div>
+
+            <div>
+
+                <div class="profile-name">
+                    {{ name }}
+                </div>
+
+                <div class="profile-role">
+                    NGO Account
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h2>
+            Welcome, {{ name }}! 👋
+        </h2>
+
+        <p>
+
+            Manage food donations, request available food,
+            track donor responses, confirm pickups and
+            distribute food to people in need.
+
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         DASHBOARD CARDS
+    ================================================== -->
+
+    <div class="section-heading">
+
+        <h2>
+            NGO Food Management
+        </h2>
+
+        <span>
+            Live database information
+        </span>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <!-- AVAILABLE -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                🍱
+            </div>
+
+            <h3>
+                Available Food
+            </h3>
+
+            <p>
+                Food donations currently available
+                from donors.
+            </p>
+
+            <strong>
+                {{ available_count }} Available
+            </strong>
+
+            <br>
+
+            <!-- MODIFIED: View Food button -->
+
+            <a href="{{ url_for('ngo_available_food') }}"
+               class="card-button">
+
+                View Food →
+
+            </a>
+
+        </div>
+
+
+        <!-- REQUESTED -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                📋
+            </div>
+
+            <h3>
+                Requested Food
+            </h3>
+
+            <p>
+                Food requests submitted by your NGO.
+            </p>
+
+            <strong>
+                {{ requested_count }} Requests
+            </strong>
+
+            <br>
+<a href="{{ url_for('ngo_food_requests') }}"
+   class="card-button">
+
+    View Requests →
+
+</a>
+
+        </div>
+
+
+        <!-- ACCEPTED -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                ✅
+            </div>
+
+            <h3>
+                Accepted Food
+            </h3>
+
+            <p>
+                Requests accepted by donors.
+            </p>
+
+            <strong>
+                {{ accepted_count }} Accepted
+            </strong>
+
+            <br>
+
+            <a href="{{ url_for('ngo_accepted_food') }}"
+   class="card-button">
+
+    View Accepted →
+
+</a>
+        </div>
+
+
+        <!-- REJECTED -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                ❌
+            </div>
+
+            <h3>
+                Rejected Food
+            </h3>
+
+            <p>
+                Requests rejected by donors.
+            </p>
+
+            <strong>
+                {{ rejected_count }} Rejected
+            </strong>
+
+            <br>
+
+            <a href="{{ url_for('ngo_rejected_food') }}"
+   class="card-button">
+
+    View Rejected →
+
+</a>
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                📊
+            </div>
+
+            <h3>
+                Request Status
+            </h3>
+
+            <p>
+                Track all your food requests.
+            </p>
+
+            <a href="{{ url_for('ngo_food_requests') }}">
+    Check Status
+</a>
+        </div>
+
+
+        <!-- PICKUP -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                🚚
+            </div>
+
+            <h3>
+                Confirm Food Pickup
+            </h3>
+
+            <p>
+                Confirm collection after donor acceptance.
+            </p>
+
+            <strong>
+                {{ pickup_count }} Picked Up
+            </strong>
+
+            <br>
+
+            <a href="{{ url_for('ngo_pickup') }}"
+               class="card-button">
+
+                Pickup →
+
+            </a>
+
+        </div>
+
+
+        <!-- DISTRIBUTED -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                📦
+            </div>
+
+            <h3>
+                Distributed Food
+            </h3>
+
+            <p>
+                Food successfully distributed by NGO.
+            </p>
+
+            <strong>
+                {{ distributed_count }} Distributed
+            </strong>
+
+            <br>
+
+            <a href="{{ url_for('ngo_distributed') }}"
+               class="card-button">
+
+                View →
+
+            </a>
+
+        </div>
+
+
+        <!-- FEEDBACK -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                💬
+            </div>
+
+            <h3>
+                Give Feedback
+            </h3>
+
+            <p>
+                Give rating and feedback.
+            </p>
+
+            <a href="{{ url_for('feedback') }}"
+               class="card-button">
+
+                Give Feedback →
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         AVAILABLE FOOD
+    ================================================== -->
+
+    <div class="data-section"
+         id="available">
+
+        <h2>
+            🍱 Available Food Donations
+        </h2>
+
+
+        {% if available_food %}
+
+        <div class="food-grid">
+
+            {% for food in available_food %}
+
+            <div class="food-box">
+
+                <h3>
+                    🍱 {{ food.food_name }}
+                </h3>
+
+                <p>
+                    <strong>Quantity:</strong>
+                    {{ food.quantity }}
+                </p>
+
+                <p>
+                    <strong>Food Type:</strong>
+                    {{ food.food_type or 'Not specified' }}
+                </p>
+
+                <p>
+                    <strong>Prepared:</strong>
+                    {{ food.prepared_time or 'Not specified' }}
+                </p>
+
+                <p>
+                    <strong>Expiry:</strong>
+                    {{ food.expiry_time or 'Not specified' }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ food.location }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ food.status }}
+                </p>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for('request_food', donation_id=food.id) }}"
+                    class="request-form">
+
+
+                    <input
+                        type="number"
+                        name="requested_quantity"
+                        min="1"
+                        max="{{ food.quantity }}"
+                        placeholder="Enter requested quantity"
+                        required>
+
+
+                    <button type="submit">
+
+                        📋 Request Food
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            No available food donations at the moment.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =================================================
+         REQUESTED FOOD
+    ================================================== -->
+
+    <div class="data-section"
+         id="requested">
+
+        <h2>
+            📋 My Food Requests
+        </h2>
+
+
+        {% if requests %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Food</th>
+
+                        <th>Quantity</th>
+
+                        <th>Location</th>
+
+                        <th>Requested Time</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for req in requests %}
+
+                    <tr>
+
+                        <td>
+                            {{ req.id }}
+                        </td>
+
+                        <td>
+                            {{ req.food_name }}
+                        </td>
+
+                        <td>
+                            {{ req.requested_quantity }}
+                        </td>
+
+                        <td>
+                            {{ req.location }}
+                        </td>
+
+                        <td>
+                            {{ req.requested_time }}
+                        </td>
+
+                        <td>
+
+                            {% if req.status == "Pending" %}
+
+                                <span class="status pending">
+                                    Pending
+                                </span>
+
+                            {% elif req.status == "Accepted" %}
+
+                                <span class="status accepted">
+                                    Accepted
+                                </span>
+
+                            {% elif req.status == "Rejected" %}
+
+                                <span class="status rejected">
+                                    Rejected
+                                </span>
+
+                            {% elif req.status == "Picked Up" %}
+
+                                <span class="status picked">
+                                    Picked Up
+                                </span>
+
+                            {% elif req.status == "Distributed" %}
+
+                                <span class="status distributed">
+                                    Distributed
+                                </span>
+
+                            {% else %}
+
+                                <span class="status pending">
+                                    {{ req.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            You have not requested any food yet.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =================================================
+         ACCEPTED FOOD
+    ================================================== -->
+
+    <div class="data-section"
+         id="accepted">
+
+        <h2>
+            ✅ Accepted Food
+        </h2>
+
+
+        {% set accepted_found = false %}
+
+        {% for req in requests %}
+
+            {% if req.status == "Accepted" %}
+
+                {% set accepted_found = true %}
+
+                <div class="food-box">
+
+                    <h3>
+                        {{ req.food_name }}
+                    </h3>
+
+                    <p>
+                        Requested Quantity:
+                        {{ req.requested_quantity }}
+                    </p>
+
+                    <p>
+                        Location:
+                        {{ req.location }}
+                    </p>
+
+                    <span class="status accepted">
+                        Accepted
+                    </span>
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if not accepted_found %}
+
+        <div class="empty">
+            No accepted food requests.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =================================================
+         REJECTED FOOD
+    ================================================== -->
+
+    <div class="data-section"
+         id="rejected">
+
+        <h2>
+            ❌ Rejected Food
+        </h2>
+
+
+        {% set rejected_found = false %}
+
+        {% for req in requests %}
+
+            {% if req.status == "Rejected" %}
+
+                {% set rejected_found = true %}
+
+                <div class="food-box">
+
+                    <h3>
+                        {{ req.food_name }}
+                    </h3>
+
+                    <p>
+                        Requested Quantity:
+                        {{ req.requested_quantity }}
+                    </p>
+
+                    <p>
+                        Location:
+                        {{ req.location }}
+                    </p>
+
+                    <span class="status rejected">
+                        Rejected
+                    </span>
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if not rejected_found %}
+
+        <div class="empty">
+            No rejected food requests.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =================================================
+         REQUEST STATUS
+    ================================================== -->
+
+    <div class="data-section"
+         id="status">
+
+        <h2>
+            📊 Request Status
+        </h2>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Request ID</th>
+
+                        <th>Food</th>
+
+                        <th>Requested Quantity</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for req in requests %}
+
+                    <tr>
+
+                        <td>
+                            {{ req.id }}
+                        </td>
+
+                        <td>
+                            {{ req.food_name }}
+                        </td>
+
+                        <td>
+                            {{ req.requested_quantity }}
+                        </td>
+
+                        <td>
+                            {{ req.status }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         PICKUP
+    ================================================== -->
+
+    <div class="data-section"
+         id="pickup">
+
+        <h2>
+            🚚 Confirm Food Pickup
+        </h2>
+
+
+        {% set pickup_found = false %}
+
+
+        {% for req in requests %}
+
+            {% if req.status == "Accepted" %}
+
+                {% set pickup_found = true %}
+
+                <div class="food-box">
+
+                    <h3>
+                        {{ req.food_name }}
+                    </h3>
+
+                    <p>
+                        Quantity:
+                        {{ req.requested_quantity }}
+                    </p>
+
+                    <p>
+                        Location:
+                        {{ req.location }}
+                    </p>
+
+
+                    <a
+                        href="{{ url_for('ngo_pickup', request_id=req.id) }}"
+                        class="action-button">
+
+                        🚚 Confirm Pickup
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if not pickup_found %}
+
+        <div class="empty">
+
+            No accepted food is waiting for pickup.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =================================================
+         DISTRIBUTED FOOD
+    ================================================== -->
+
+    <div class="data-section"
+         id="distributed">
+
+        <h2>
+            📦 Distributed Food
+        </h2>
+
+
+        {% set distributed_found = false %}
+
+
+        {% for req in requests %}
+
+            {% if req.status == "Picked Up" %}
+
+                {% set distributed_found = true %}
+
+                <div class="food-box">
+
+                    <h3>
+                        {{ req.food_name }}
+                    </h3>
+
+                    <p>
+                        Quantity:
+                        {{ req.requested_quantity }}
+                    </p>
+
+                    <p>
+                        Location:
+                        {{ req.location }}
+                    </p>
+
+
+                    <span class="status picked">
+                        Picked Up
+                    </span>
+
+
+                    <br><br>
+
+
+                    <a
+                        href="{{ url_for('ngo_distributed', request_id=req.id) }}"
+                        class="action-button">
+
+                        📦 Mark Distributed
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% for req in requests %}
+
+            {% if req.status == "Distributed" %}
+
+                {% set distributed_found = true %}
+
+                <div class="food-box">
+
+                    <h3>
+                        {{ req.food_name }}
+                    </h3>
+
+                    <p>
+                        Quantity:
+                        {{ req.requested_quantity }}
+                    </p>
+
+                    <span class="status distributed">
+                        Distributed
+                    </span>
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if not distributed_found %}
+
+        <div class="empty">
+
+            No distributed food yet.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =================================================
+         FOOD FLOW
+    ================================================== -->
+
+    <div class="flow-section">
+
+        <h2>
+            🍽️ Food Distribution Process
+        </h2>
+
+
+        <div class="flow">
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+                    🍱
+                </div>
+
+                Available Food
+
+            </div>
+
+
+            <div class="arrow">
+                →
+            </div>
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+                    📋
+                </div>
+
+                Request Food
+
+            </div>
+
+
+            <div class="arrow">
+                →
+            </div>
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+                    ⏳
+                </div>
+
+                Pending
+
+            </div>
+
+
+            <div class="arrow">
+                →
+            </div>
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+                    ✅
+                </div>
+
+                Accepted
+
+            </div>
+
+
+            <div class="arrow">
+                →
+            </div>
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+                    🚚
+                </div>
+
+                Pickup
+
+            </div>
+
+
+            <div class="arrow">
+                →
+            </div>
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+                    📦
+                </div>
+
+                Distributed
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

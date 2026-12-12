@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Food Requests</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f6;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #064e3b, #10b981);
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            margin-bottom: 10px;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .table-box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            overflow-x: auto;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        th {
+            background: #ecfdf5;
+            color: #064e3b;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .accepted {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .empty h2 {
+            color: #064e3b;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #666;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <h1>📋 My Food Requests</h1>
+
+            <p>
+                Track all food requests submitted by {{ name }}.
+            </p>
+
+            <a href="{{ url_for('ngo_dashboard') }}" class="back">
+                ← Back to NGO Dashboard
+            </a>
+
+        </div>
+
+        <div class="table-box">
+
+            {% if requests %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Food</th>
+                        <th>Requested Quantity</th>
+                        <th>Requested Time</th>
+                        <th>Status</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in requests %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.id }}
+                        </td>
+
+                        <td>
+                            {{ item.food_name }}
+                        </td>
+
+                        <td>
+                            {{ item.requested_quantity }}
+                        </td>
+
+                        <td>
+                            {{ item.request_time }}
+                        </td>
+
+                        <td>
+
+                            {% if item.status == 'Accepted' %}
+
+                                <span class="status accepted">
+                                    Accepted
+                                </span>
+
+                            {% elif item.status == 'Rejected' %}
+
+                                <span class="status rejected">
+                                    Rejected
+                                </span>
+
+                            {% else %}
+
+                                <span class="status pending">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ item.location }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+
+                <h2>You have not requested any food yet.</h2>
+
+                <p>
+                    Go to Available Food and request a donation.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

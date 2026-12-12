@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Available Food - Smart Food Donor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f4f7f4;
+        }
+
+        /* Header */
+        .header {
+            background: #2e7d32;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            font-size: 14px;
+        }
+
+        /* Main */
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar h2 {
+            color: #333;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #2e7d32;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #256628;
+        }
+
+        /* Food Grid */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        /* Food Card */
+        .food-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+        }
+
+        .food-card h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .food-info {
+            margin-bottom: 9px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        .food-info strong {
+            color: #222;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        /* Request Section */
+        .request-section {
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .request-section label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .quantity-input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .quantity-input:focus {
+            outline: none;
+            border-color: #2e7d32;
+        }
+
+        .request-btn {
+            width: 100%;
+            border: none;
+            background: #2e7d32;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .request-btn:hover {
+            background: #256628;
+        }
+
+        /* Empty */
+        .empty-box {
+            background: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .empty-box h3 {
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .empty-box p {
+            color: #777;
+        }
+
+        /* Flash Messages */
+        .message {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+
+            .container {
+                width: 94%;
+            }
+
+            .top-bar {
+                align-items: stretch;
+            }
+
+            .back-btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Available Food</h1>
+        <p>Smart Food Donor Management System</p>
+    </div>
+
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <div class="top-bar">
+
+            <h2>Available Food Donations</h2>
+
+            <a href="{{ url_for('ngo_dashboard') }}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- Food List -->
+
+        {% if foods %}
+
+            <div class="food-grid">
+
+                {% for food in foods %}
+
+                    <div class="food-card">
+
+                        <h3>
+                            {{ food.food_name }}
+                        </h3>
+
+
+                        <div class="food-info">
+                            <strong>Quantity:</strong>
+                            {{ food.quantity }}
+                        </div>
+
+
+                        <div class="food-info">
+                            <strong>Food Type:</strong>
+                            {{ food.food_type }}
+                        </div>
+
+
+                        <div class="food-info">
+                            <strong>Prepared Time:</strong>
+                            {{ food.prepared_time }}
+                        </div>
+
+
+                        <div class="food-info">
+                            <strong>Expiry Time:</strong>
+                            {{ food.expiry_time }}
+                        </div>
+
+
+                        <div class="food-info">
+                            <strong>Location:</strong>
+                            {{ food.location }}
+                        </div>
+
+
+                        <div class="food-info">
+
+                            <strong>Status:</strong>
+
+                            <span class="status">
+                                {{ food.status }}
+                            </span>
+
+                        </div>
+
+
+                        <!-- Request Food -->
+
+                        {% if food.status == 'Available' %}
+
+                            <div class="request-section">
+
+                                <form
+                                    action="{{ url_for('request_food', donation_id=food.id) }}"
+                                    method="POST"
+                                >
+
+                                    <label for="quantity_{{ food.id }}">
+                                        Request Quantity
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="quantity_{{ food.id }}"
+                                        name="requested_quantity"
+                                        class="quantity-input"
+                                        min="1"
+                                        max="{{ food.quantity }}"
+                                        placeholder="Enter quantity"
+                                        required
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="request-btn"
+                                    >
+                                        Request Food
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="request-section">
+
+                                <button
+                                    type="button"
+                                    class="request-btn"
+                                    disabled
+                                    style="background:#999; cursor:not-allowed;"
+                                >
+                                    Food Not Available
+                                </button>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-box">
+
+                <h3>No Food Available</h3>
+
+                <p>
+                    There are currently no available food donations.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

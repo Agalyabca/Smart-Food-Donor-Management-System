@@ -1,0 +1,345 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#164b35">
+    <meta name="description" content="Smart Food Donor Management System connects surplus food with NGOs and people in need.">
+    <title>Smart Food Donor | Share Goodness</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-icon">🍲</span>
+            <span class="brand-text">
+                <strong>Smart Food</strong>
+                <small>DONOR MANAGEMENT SYSTEM</small>
+            </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="/" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#how-it-works" class="nav-link">How It Works</a>
+
+            <div class="nav-actions">
+                <a href="{{ url_for('login') }}" class="login-btn">Login</a>
+                <a href="{{ url_for('register') }}" class="register-btn">
+                    Join Us <span>↗</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-background"></div>
+            <div class="hero-shade"></div>
+
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        FOOD SHARING. HUMAN CARING.
+                    </div>
+
+                    <h1>
+                        Good Food.<br>
+                        <span>Greater Good.</span>
+                    </h1>
+
+                    <p class="hero-tagline">
+                        Share Food. Reduce Waste. Help People.
+                    </p>
+
+                    <p class="hero-description">
+                        Every meal has the power to make a difference.
+                        Connect surplus food with NGOs and people in need
+                        through a smarter, kinder way of sharing.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="{{ url_for('register') }}" class="hero-primary">
+                            Start Donating <span>→</span>
+                        </a>
+
+                        <a href="#how-it-works" class="hero-secondary">
+                            Discover How It Works <span>↓</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-note">
+                        <span class="note-icon">💚</span>
+                        <span>
+                            <strong>Small act. Big impact.</strong>
+                            <small>Be a reason someone smiles today.</small>
+                        </span>
+                    </div>
+                </div>
+
+                <aside class="hero-side-card">
+                    <div class="side-card-icon">🥗</div>
+                    <span class="side-card-label">OUR SHARED MISSION</span>
+
+                    <h2>Food is meant<br>to be shared.</h2>
+
+                    <p>
+                        Turn surplus into support and food into hope.
+                        Together, we can build a community where less
+                        food goes to waste.
+                    </p>
+
+                    <a href="#about" class="side-card-link">
+                        Discover our mission <span>↗</span>
+                    </a>
+                </aside>
+            </div>
+
+            <div class="hero-bottom">
+                <span>SHARE</span>
+                <span class="bottom-line"></span>
+                <span>CARE</span>
+                <span class="bottom-line"></span>
+                <span>REPEAT</span>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="intro-section" id="about">
+            <div class="intro-label">
+                <span class="section-kicker">A LITTLE KINDNESS GOES A LONG WAY</span>
+            </div>
+
+            <div class="intro-grid">
+                <div class="intro-heading">
+                    <h2>
+                        A better way to<br>
+                        <span>share what matters.</span>
+                    </h2>
+                </div>
+
+                <div class="intro-description">
+                    <p>
+                        Smart Food Donor Management System helps food
+                        donors and NGOs connect through one organized
+                        platform. Our goal is simple: make surplus food
+                        useful to someone who needs it.
+                    </p>
+
+                    <a href="{{ url_for('register') }}" class="text-link">
+                        Become part of the change <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features-section" id="features">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">WHAT MAKES US DIFFERENT</span>
+                    <h2>
+                        Good things happen<br>
+                        when we <span>work together.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Simple tools. Meaningful connections.
+                    A better food-sharing experience.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-top">
+                        <span class="feature-number">01</span>
+                        <span class="feature-emoji">🍱</span>
+                    </div>
+                    <h3>Easy Food Donation</h3>
+                    <p>
+                        Donors can share food details, quantity,
+                        type and location through a simple process.
+                    </p>
+                    <span class="feature-bottom-label">SHARE WITH EASE</span>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-top">
+                        <span class="feature-number">02</span>
+                        <span class="feature-emoji">🤝</span>
+                    </div>
+                    <h3>Connect With NGOs</h3>
+                    <p>
+                        NGOs can explore available food and request
+                        donations for the people they support.
+                    </p>
+                    <span class="feature-bottom-label">CONNECT WITH CARE</span>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-top">
+                        <span class="feature-number">03</span>
+                        <span class="feature-emoji">🌿</span>
+                    </div>
+                    <h3>Priority-Based Allocation</h3>
+                    <p>
+                        Food requests can be prioritized according
+                        to the needs of the requesting NGO.
+                    </p>
+                    <span class="feature-bottom-label">HELP WHERE NEEDED</span>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-top">
+                        <span class="feature-number">04</span>
+                        <span class="feature-emoji">📦</span>
+                    </div>
+                    <h3>Pickup & Distribution</h3>
+                    <p>
+                        View the recorded pickup and distribution
+                        status of accepted food requests.
+                    </p>
+                    <span class="feature-bottom-label">COMPLETE THE JOURNEY</span>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-top">
+                        <span class="feature-number">05</span>
+                        <span class="feature-emoji">🔐</span>
+                    </div>
+                    <h3>Account Verification</h3>
+                    <p>
+                        The system supports account verification
+                        to help protect registered users.
+                    </p>
+                    <span class="feature-bottom-label">VERIFY & CONNECT</span>
+                </article>
+
+                <article class="feature-card feature-message">
+                    <div class="message-decoration">“</div>
+                    <h3>
+                        One shared meal<br>
+                        can create a<br>
+                        lasting smile.
+                    </h3>
+                    <p>Be part of a community that chooses to care.</p>
+                    <span class="message-heart">MADE WITH 💚 FOR PEOPLE</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="process-section" id="how-it-works">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">YOUR JOURNEY STARTS HERE</span>
+                    <h2>
+                        Four steps.<br>
+                        <span>One meaningful purpose.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Making food sharing simple, organized
+                    and accessible.
+                </p>
+            </div>
+
+            <div class="process-grid">
+                <article class="process-card">
+                    <span class="process-number">01</span>
+                    <div class="process-icon">👤</div>
+                    <h3>Create an Account</h3>
+                    <p>Register as a Donor or NGO to get started.</p>
+                </article>
+
+                <article class="process-card">
+                    <span class="process-number">02</span>
+                    <div class="process-icon">📱</div>
+                    <h3>Verify Your Account</h3>
+                    <p>Complete the verification process required by the application.</p>
+                </article>
+
+                <article class="process-card">
+                    <span class="process-number">03</span>
+                    <div class="process-icon">🍲</div>
+                    <h3>Donate or Request</h3>
+                    <p>Donors post food and NGOs request available donations.</p>
+                </article>
+
+                <article class="process-card">
+                    <span class="process-number">04</span>
+                    <div class="process-icon">💚</div>
+                    <h3>Make a Difference</h3>
+                    <p>Accepted food requests move through pickup and distribution.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- JOIN COMMUNITY -->
+        <section class="join-section">
+            <div class="join-decoration join-decoration-one"></div>
+            <div class="join-decoration join-decoration-two"></div>
+
+            <div class="join-content">
+                <span class="join-label">YOUR KINDNESS CAN GO FURTHER</span>
+
+                <h2>
+                    Don't let good food<br>
+                    go to waste.
+                </h2>
+
+                <p>
+                    Join Smart Food Donor and help turn surplus
+                    food into a meaningful contribution.
+                </p>
+
+                <a href="{{ url_for('register') }}" class="join-button">
+                    Join Our Community <span>↗</span>
+                </a>
+
+                <div class="join-signature">
+                    SHARE FOOD <span>•</span> SPREAD HOPE
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-main">
+            <a href="/" class="brand footer-brand">
+                <span class="brand-icon">🍲</span>
+                <span class="brand-text">
+                    <strong>Smart Food</strong>
+                    <small>DONOR MANAGEMENT SYSTEM</small>
+                </span>
+            </a>
+
+            <p class="footer-message">
+                A smarter way to share food,<br>
+                reduce waste and care for people.
+            </p>
+
+            <a href="#" class="footer-back">Back to top ↑</a>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Smart Food Donor Management System</p>
+            <p>Share Goodness. Nourish Hope.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

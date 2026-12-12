@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback - Smart Food Donor</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f5e9, #ffffff);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 7%;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #1b5e20;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 50px auto;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.10);
+        }
+
+        /* HEADING */
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .heading h1 {
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+            color: #333;
+        }
+
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        select:focus,
+        textarea:focus {
+            border-color: #2e7d32;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        /* SUBMIT BUTTON */
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #2e7d32;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #1b5e20;
+        }
+
+        /* INFO */
+
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f8e9;
+            border-radius: 10px;
+            color: #555;
+            font-size: 14px;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="logo">
+        🍲 Smart Food Donor
+    </div>
+
+
+    <!-- =================================================
+         DONOR / NGO DASHBOARD LINK
+    ================================================== -->
+
+    {% if session.get("role") == "ngo" %}
+
+        <a
+            href="{{ url_for('ngo_dashboard') }}"
+            class="back">
+
+            ← NGO Dashboard
+
+        </a>
+
+    {% else %}
+
+        <a
+            href="{{ url_for('donor_dashboard') }}"
+            class="back">
+
+            ← Donor Dashboard
+
+        </a>
+
+    {% endif %}
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN CONTAINER
+===================================================== -->
+
+<div class="container">
+
+
+    <div class="card">
+
+
+        <!-- =================================================
+             HEADING
+        ================================================== -->
+
+        <div class="heading">
+
+            <div class="icon">
+                ⭐
+            </div>
+
+            <h1>
+                Give Feedback
+            </h1>
+
+            <p>
+                Your feedback helps us improve Smart Food Donor
+            </p>
+
+        </div>
+
+
+
+        <!-- =================================================
+             FEEDBACK FORM
+        ================================================== -->
+
+        <form
+            action="{{ url_for('feedback') }}"
+            method="POST">
+
+
+            <!-- =================================================
+                 RATING
+            ================================================== -->
+
+            <div class="form-group">
+
+                <label>
+                    Rating
+                </label>
+
+
+                <select
+                    name="rating"
+                    required>
+
+
+                    <option value="">
+                        Select your rating
+                    </option>
+
+
+                    <option value="5">
+                        ⭐⭐⭐⭐⭐ Excellent
+                    </option>
+
+
+                    <option value="4">
+                        ⭐⭐⭐⭐ Very Good
+                    </option>
+
+
+                    <option value="3">
+                        ⭐⭐⭐ Good
+                    </option>
+
+
+                    <option value="2">
+                        ⭐⭐ Needs Improvement
+                    </option>
+
+
+                    <option value="1">
+                        ⭐ Poor
+                    </option>
+
+
+                </select>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FEEDBACK MESSAGE
+            ================================================== -->
+
+            <div class="form-group">
+
+                <label>
+                    Your Feedback
+                </label>
+
+
+                <textarea
+                    name="message"
+                    placeholder="Write your feedback here..."
+                    required></textarea>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SUBMIT
+            ================================================== -->
+
+            <button
+                type="submit"
+                class="submit-btn">
+
+                ⭐ Submit Feedback
+
+            </button>
+
+
+        </form>
+
+
+
+        <!-- =================================================
+             INFORMATION
+        ================================================== -->
+
+        <div class="info">
+
+            💚 Thank you for helping us make
+            food donation better!
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

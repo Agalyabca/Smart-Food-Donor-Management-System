@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>OTP Verification - Smart Food Donor</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(
+                135deg,
+                #e8f5e9,
+                #f1f8e9,
+                #ffffff
+            );
+        }
+
+
+        .otp-card {
+
+            width: 410px;
+            max-width: 92%;
+
+            background: white;
+
+            padding: 40px 32px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            box-shadow:
+                0 12px 35px rgba(0,0,0,0.12);
+        }
+
+
+        .otp-icon {
+
+            width: 75px;
+            height: 75px;
+
+            margin: 0 auto 20px;
+
+            border-radius: 50%;
+
+            background: #2e7d32;
+
+            color: white;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 34px;
+        }
+
+
+        h1 {
+
+            color: #1b5e20;
+
+            font-size: 28px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .subtitle {
+
+            color: #777;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin-bottom: 8px;
+        }
+
+
+        .phone {
+
+            color: #2e7d32;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+
+        .email {
+
+            color: #666;
+
+            font-size: 13px;
+
+            margin-bottom: 25px;
+
+            word-break: break-word;
+        }
+
+
+        /* FLASH MESSAGE */
+
+        .message {
+
+            background: #e8f5e9;
+
+            color: #1b5e20;
+
+            padding: 10px;
+
+            border-radius: 8px;
+
+            margin-bottom: 18px;
+
+            font-size: 13px;
+        }
+
+
+        .otp-input {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: 2px solid #ddd;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            text-align: center;
+
+            font-size: 24px;
+
+            letter-spacing: 8px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .otp-input:focus {
+
+            border-color: #2e7d32;
+
+            box-shadow:
+                0 0 0 3px rgba(46,125,50,0.12);
+        }
+
+
+        .verify-btn {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #2e7d32;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .verify-btn:hover {
+
+            background: #1b5e20;
+        }
+
+
+        .resend {
+
+            display: inline-block;
+
+            margin-top: 20px;
+
+            color: #2e7d32;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            font-size: 14px;
+        }
+
+
+        .resend:hover {
+
+            text-decoration: underline;
+        }
+
+
+        .security {
+
+            margin-top: 22px;
+
+            padding: 11px;
+
+            background: #f5f9f5;
+
+            border-radius: 9px;
+
+            color: #777;
+
+            font-size: 12px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="otp-card">
+
+
+    <!-- ICON -->
+
+    <div class="otp-icon">
+        🔐
+    </div>
+
+
+    <!-- TITLE -->
+
+    <h1>
+        OTP Verification
+    </h1>
+
+
+    <p class="subtitle">
+
+        Enter the 6-digit OTP sent to your
+        registered mobile number.
+
+    </p>
+
+
+    <!-- PHONE NUMBER -->
+
+    {% if phone %}
+
+    <p class="phone">
+        📱 +91 {{ phone }}
+    </p>
+
+    {% endif %}
+
+
+    <!-- EMAIL -->
+
+    {% if email %}
+
+    <p class="email">
+        {{ email }}
+    </p>
+
+    {% endif %}
+
+
+    <!-- FLASH MESSAGE -->
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- OTP FORM -->
+
+    <form
+        action="{{ url_for('otp') }}"
+        method="POST"
+    >
+
+        <input
+            type="text"
+            name="otp"
+            class="otp-input"
+            placeholder="000000"
+            maxlength="6"
+            minlength="6"
+            pattern="[0-9]{6}"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            required
+            autofocus
+        >
+
+
+        <button
+            type="submit"
+            class="verify-btn"
+        >
+
+            Verify OTP
+
+        </button>
+
+    </form>
+
+
+    <!-- RESEND OTP -->
+
+    <a
+        href="{{ url_for('resend_otp') }}"
+        class="resend"
+    >
+
+        Didn't receive OTP? Resend OTP
+
+    </a>
+
+
+    <!-- SECURITY -->
+
+    <div class="security">
+
+        🔒 Your OTP is securely used for verification.
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
+

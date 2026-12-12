@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Requests - Admin</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================== */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 240px;
+            height: 100vh;
+            background: #1f2937;
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 22px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #d1d5db;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #374151;
+            color: white;
+        }
+
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .logout {
+            margin-top: 25px;
+            background: #dc2626 !important;
+            color: white !important;
+            text-align: center;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        .main {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #1f2937;
+        }
+
+        .header p {
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        /* =========================
+           SEARCH
+        ========================== */
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 350px;
+            max-width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            border-color: #2563eb;
+        }
+
+        /* =========================
+           TABLE
+        ========================== */
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1300px;
+        }
+
+        th {
+            background: #1f2937;
+            color: white;
+            padding: 14px 10px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 13px 10px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        /* =========================
+           STATUS
+        ========================== */
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .accepted {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .completed {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* =========================
+           URGENCY
+        ========================== */
+
+        .urgency {
+            font-weight: bold;
+        }
+
+        .high {
+            color: #dc2626;
+        }
+
+        .medium {
+            color: #d97706;
+        }
+
+        .low {
+            color: #16a34a;
+        }
+
+        /* =========================
+           EMPTY MESSAGE
+        ========================== */
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+            font-size: 16px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <div class="sidebar">
+
+        <h2>Admin Panel</h2>
+
+        <a href="{{ url_for('admin') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_donors') }}">
+            Manage Donors
+        </a>
+
+        <a href="{{ url_for('admin_ngos') }}">
+            Manage NGOs
+        </a>
+
+        <a href="{{ url_for('admin_food_donations') }}">
+            Food Donations
+        </a>
+
+        <a href="{{ url_for('admin_food_requests') }}" class="active">
+            Food Requests
+        </a>
+
+        <a href="{{ url_for('allocation') }}">
+            Priority Based Allocation
+        </a>
+
+        <a href="#">
+            Reports
+        </a>
+
+        <a href="#">
+            System Settings
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}" class="logout">
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <div class="main">
+
+        <div class="header">
+
+            <div>
+                <h1>Food Requests</h1>
+
+                <p>
+                    Manage and monitor food requests from NGOs
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             SEARCH
+        ========================== -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search NGO, food, donor or status..."
+                onkeyup="searchTable()"
+            >
+
+        </div>
+
+
+        <!-- =========================
+             TABLE
+        ========================== -->
+
+        <div class="table-container">
+
+            {% if requests %}
+
+            <table id="requestTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>NGO</th>
+
+                        <th>NGO Contact</th>
+
+                        <th>Food Name</th>
+
+                        <th>Donor</th>
+
+                        <th>Requested Qty</th>
+
+                        <th>Available Qty</th>
+
+                        <th>Food Type</th>
+
+                        <th>Location</th>
+
+                        <th>Urgency</th>
+
+                        <th>Status</th>
+
+                        <th>Request Time</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for req in requests %}
+
+                    <tr>
+
+                        <td>
+                            {{ req.id }}
+                        </td>
+
+                        <td>
+                            <strong>{{ req.ngo_name }}</strong>
+                        </td>
+
+                        <td>
+
+                            {{ req.ngo_contact }}<br>
+
+                            <small>
+                                {{ req.ngo_phone }}
+                            </small><br>
+
+                            <small>
+                                {{ req.ngo_email }}
+                            </small>
+
+                        </td>
+
+                        <td>
+                            <strong>{{ req.food_name }}</strong>
+                        </td>
+
+                        <td>
+                            {{ req.donor_name }}
+                        </td>
+
+                        <td>
+                            {{ req.requested_quantity }}
+                        </td>
+
+                        <td>
+                            {{ req.available_quantity }}
+                        </td>
+
+                        <td>
+                            {{ req.food_type }}
+                        </td>
+
+                        <td>
+                            {{ req.location }}
+                        </td>
+
+                        <td>
+
+                            {% if req.urgency == 1 %}
+
+                                <span class="urgency high">
+                                    High
+                                </span>
+
+                            {% elif req.urgency == 2 %}
+
+                                <span class="urgency medium">
+                                    Medium
+                                </span>
+
+                            {% else %}
+
+                                <span class="urgency low">
+                                    Low
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if req.status|lower == 'pending' %}
+
+                                <span class="status pending">
+                                    Pending
+                                </span>
+
+                            {% elif req.status|lower == 'accepted' %}
+
+                                <span class="status accepted">
+                                    Accepted
+                                </span>
+
+                            {% elif req.status|lower == 'rejected' %}
+
+                                <span class="status rejected">
+                                    Rejected
+                                </span>
+
+                            {% elif req.status|lower == 'completed' %}
+
+                                <span class="status completed">
+                                    Completed
+                                </span>
+
+                            {% else %}
+
+                                <span class="status">
+                                    {{ req.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ req.request_time }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+                <div class="empty">
+                    No food requests found.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         SEARCH SCRIPT
+    ========================== -->
+
+    <script>
+
+        function searchTable() {
+
+            let input =
+                document.getElementById("searchInput");
+
+            let filter =
+                input.value.toLowerCase();
+
+            let table =
+                document.getElementById("requestTable");
+
+            if (!table) {
+                return;
+            }
+
+            let rows =
+                table.getElementsByTagName("tr");
+
+            for (let i = 1; i < rows.length; i++) {
+
+                let text =
+                    rows[i].innerText.toLowerCase();
+
+                if (text.includes(filter)) {
+
+                    rows[i].style.display = "";
+
+                } else {
+
+                    rows[i].style.display = "none";
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
